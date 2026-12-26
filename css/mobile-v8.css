@@ -1,0 +1,319 @@
+/* ============================================================
+   MOBILE V8 · 小屏布局与触控优化
+   只在导航断点 ≤900px / 内容断点 ≤760px 生效，桌面端保持原样。
+   ============================================================ */
+
+@media (max-width: 900px) {
+  :root {
+    --mnav-h: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* 顶栏：保留核心功能，实际图标按钮统一为 44px 触控目标 */
+  .appbar { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .appbar > * { min-width: 0; }
+  .appbar .circle-btn,
+  .appbar .dots-btn,
+  .appbar .icon-toggle,
+  .appbar .replay-btn,
+  .appbar .nav-toggle {
+    width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+    padding: 0; justify-content: center; flex: none;
+    touch-action: manipulation;
+  }
+  .appbar-right { gap: 2px; }
+  .brand { padding-right: 8px; }
+  .crumb { font-size: 11px; line-height: 1.35; }
+  .statusbar { font-size: 9px; }
+  .statusbar .chain-btn { min-width: 48px; min-height: 24px; }
+
+  /* 抽屉导航：增大行高与文字，并适配顶部/底部安全区 */
+  .rail {
+    width: min(320px, 88vw);
+    padding-top: calc(18px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  .rail-close { width: 44px; height: 44px; min-width: 44px; }
+  #nav-rail .tab { min-height: 46px; font-size: 13px !important; }
+  #nav-rail .subtab { min-height: 44px; font-size: 12px !important; }
+  .rail-label { font-size: 10px; }
+  .rail-foot { padding-bottom: 4px; }
+
+  /* 底部快捷栏：高度变量包含安全区，内容区同步避让 */
+  .mobile-nav {
+    height: var(--mnav-h);
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .mnav-btn {
+    min-height: 48px; font-size: 11px; gap: 4px;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  .mnav-btn svg { width: 20px; height: 20px; }
+
+  /* 浮层不越过屏幕或底部快捷栏 */
+  .chain-panel {
+    max-height: calc(100dvh - var(--top-h) - var(--mnav-h) - 20px);
+    padding: 16px; overscroll-behavior: contain;
+  }
+  #chain-close { width: 44px; height: 44px; min-width: 44px; }
+}
+
+@media (max-width: 760px) {
+  /* 通用约束：网格子项允许收缩，媒体不变形，文本不撑破卡片 */
+  #content-shell .view,
+  .feature-card > *, .lab-grid > *, .arch-grid > *, .gen-grid > *,
+  .site-grid > *, .type-grid > *, .fh-grid > *, .mc-grid > *,
+  .modal-main, .modal-side { min-width: 0; }
+  #content-shell img, #content-shell video { max-width: 100%; }
+  #content-shell h1, #content-shell h2 { overflow-wrap: break-word; text-wrap: balance; }
+  button, .chip, .lab-tab, .ins-tab { touch-action: manipulation; }
+
+  /* 主要操作均达到约 44px；紧凑控制保留视觉密度 */
+  .outline-btn, .text-link, .primary-btn, .solid-btn,
+  .lab-tab, .ins-tab, .chip, .f-group button {
+    min-height: 44px;
+  }
+  .lab-tab, .ins-tab { font-size: 12px; }
+  .chip, .f-group button { font-size: 10px; }
+  .lab-tabs, .ins-tabs { gap: 8px; padding-bottom: 14px; }
+  /* 卫星标签不压住底部 HUD 与控制坞 */
+  #sat-label { max-width: calc(100vw - 32px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .launch-filter-row { align-items: flex-start; gap: 10px; }
+  .launch-filter-label { width: 48px; padding-top: 13px; line-height: 1.4; }
+  .launch-filter-row .chip { padding: 6px 11px; font-size: 10px; }
+  #launch-reset { min-height: 44px; }
+  #launch-search { height: 44px; }
+  /* 飞行条目热区补足到 44px，视觉密度不变 */
+  .gen-flight { min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
+  /* 发射日历：放大格子并用伪元素填满间隙，提升点选命中率 */
+  .cal-months, .cal-grid { grid-template-columns: repeat(var(--cal-cols, 53), 14px); }
+  .cal-grid { grid-template-rows: repeat(7, 14px); gap: 3px; }
+  .cal-months { gap: 3px; }
+  button.cal-cell { position: relative; }
+  button.cal-cell::after { content: ''; position: absolute; inset: -1.5px; }
+
+  /* 页头英文标签允许换行，避免 320px 下横向撑开 */
+  #content-shell .arch-head .eyebrow,
+  #content-shell .lab-head .eyebrow,
+  #content-shell .launch-head .eyebrow,
+  #content-shell .progress-head .eyebrow,
+  #content-shell .pass-head .eyebrow {
+    max-width: 100%; white-space: normal; overflow-wrap: anywhere;
+    line-height: 1.65;
+  }
+  .lab-panel-head { flex-wrap: wrap; gap: 6px 10px; }
+
+  /* 轨道页精简：只保留头部大数字；二级切换收进底部底栏弹出的二级菜单 */
+  #content-shell #view-orbit .filter-strip,
+  #content-shell #view-orbit .mobile-hud,
+  #content-shell #view-orbit .head-links,
+  #content-shell #view-orbit .head-sub { display: none; }
+  #view-orbit .head-number-row { gap: 10px; }
+  #view-orbit .big-number { flex: none; }
+  /* 头部小标签（保留桌面端及后续扩展） */
+  #view-orbit .head-tags .mini-tag {
+    position: relative; z-index: 1; min-height: 32px; padding: 6px 10px;
+  }
+  #view-orbit .head-tags .mini-tag::after {
+    content: ''; position: absolute; inset: -6px -2px;
+  }
+  #view-orbit .head-sub > span {
+    min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  #view-orbit .head-tags { flex: none; }
+
+  /* 二级菜单：点击底部底栏「轨道」后在底部导航上方弹出 */
+  #view-orbit .msub-scrim {
+    position: fixed; inset: 0; z-index: 17;
+    background: rgba(0, 0, 0, .46);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .26s var(--ease), visibility .26s;
+  }
+  body.submenu-open #view-orbit .sat-label { opacity: 0; }
+  body.submenu-open #view-orbit .msub-scrim {
+    opacity: 1; visibility: visible; pointer-events: auto;
+  }
+  #content-shell #view-orbit .mobile-switch {
+    position: fixed; top: auto; left: 12px; right: 12px; bottom: 10px;
+    width: auto; max-width: 420px; margin: 0 auto; z-index: 26;
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 10px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 18px;
+    background: linear-gradient(180deg, rgba(24, 25, 33, .97), rgba(9, 10, 15, .99));
+    box-shadow: 0 26px 64px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .13);
+    -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%);
+    overflow: hidden;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translateY(16px) scale(.98); transform-origin: 50% 100%;
+    transition: opacity .26s var(--ease), transform .34s var(--ease-enter), visibility .34s;
+  }
+  #content-shell #view-orbit .mobile-switch.open {
+    opacity: 1; visibility: visible; pointer-events: auto; transform: none;
+  }
+  #view-orbit .mobile-switch .msub-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding: 4px 8px 8px;
+  }
+  #view-orbit .mobile-switch .msub-head span {
+    font-size: 10px; font-weight: 600; letter-spacing: .18em; color: var(--ink-2);
+  }
+  #view-orbit .mobile-switch .msub-head em {
+    font-style: normal; font-size: 9px; letter-spacing: .08em; color: var(--dim);
+  }
+  #view-orbit .mobile-switch button {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    min-height: 54px; padding: 8px 12px; border-radius: 12px;
+    border: 1px solid transparent; color: var(--ink-2);
+    background: transparent; text-align: left; font-size: 13px;
+    transition: background .2s, color .2s;
+  }
+  #view-orbit .mobile-switch button:active { background: rgba(255, 255, 255, .08); }
+  #view-orbit .mobile-switch button > svg {
+    width: 20px; height: 20px; flex: none; color: var(--muted);
+  }
+  #view-orbit .mobile-switch button .msub-txt {
+    display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0;
+  }
+  #view-orbit .mobile-switch button .msub-txt b {
+    font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--ink);
+  }
+  #view-orbit .mobile-switch button .msub-txt small {
+    font-size: 10px; line-height: 1.3; color: var(--dim);
+  }
+  #view-orbit .mobile-switch button .msub-dot {
+    position: relative; flex: none; width: 18px; height: 18px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .26);
+  }
+  #view-orbit .mobile-switch button.active {
+    background: #fff; color: #000;
+  }
+  #view-orbit .mobile-switch button.active > svg { color: #000; }
+  #view-orbit .mobile-switch button.active .msub-txt b { color: #000; font-weight: 600; }
+  #view-orbit .mobile-switch button.active .msub-txt small { color: rgba(0, 0, 0, .6); }
+  #view-orbit .mobile-switch button.active .msub-dot {
+    border-color: #000; background: #000;
+  }
+  #view-orbit .mobile-switch button.active .msub-dot::after {
+    content: ''; position: absolute; inset: 0; margin: auto;
+    width: 6px; height: 6px; border-radius: 50%; background: #fff;
+  }
+
+  /* 控制坞改为网格：第一行播放/时间/复位，第二行四档等宽速度 */
+  #view-orbit .orbit-dock .timebar {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 8px 10px; align-items: center;
+    padding: 9px 10px;
+  }
+  #view-orbit .orbit-dock .play-btn {
+    grid-column: 1; grid-row: 1; width: 44px; height: 44px;
+  }
+  #view-orbit .orbit-dock .time-info {
+    grid-column: 2; grid-row: 1; min-width: 0;
+  }
+  #view-orbit .orbit-dock .time-info small { font-size: 9px; letter-spacing: .08em; }
+  #view-orbit .orbit-dock .time-info b {
+    display: block; font-size: 10px; white-space: nowrap;
+  }
+  #view-orbit .orbit-dock .speed-group {
+    grid-column: 1 / -1; grid-row: 2;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px; width: 100%; min-width: 0;
+  }
+  #view-orbit .orbit-dock .speed-group button {
+    width: 100%; min-width: 0; min-height: 44px;
+    padding: 0 4px; font-size: 10px;
+  }
+  #view-orbit .orbit-dock #now-btn {
+    grid-column: 3; grid-row: 1; min-height: 44px;
+  }
+  #view-orbit .orbit-dock .orbit-foot { min-height: 44px; gap: 10px; }
+  #view-orbit .orbit-dock .orbit-hint {
+    max-width: 56%; font-size: 9px; line-height: 1.65;
+  }
+  #view-orbit .orbit-dock .pass-entry { min-height: 44px; }
+
+  /* 抽屉和搜索 */
+  #view-orbit .drawer-head { padding: 16px; }
+  #view-orbit .drawer .close-btn {
+    width: 44px; height: 44px; min-width: 44px; flex: none;
+  }
+  #view-orbit .search-box { height: 44px; margin-left: 16px; margin-right: 16px; }
+  #view-orbit .list-meta { padding-left: 16px; padding-right: 16px; }
+  #view-orbit .list-meta button { min-height: 44px; padding: 0 4px; }
+
+  /* 项目进展：修复长英文标签撑开单栏网格 */
+  #view-progress .feature-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px; padding: 18px 16px;
+  }
+  #view-progress .feature-left {
+    display: grid; grid-template-columns: auto minmax(0, 1fr);
+    align-items: end; gap: 8px 12px; min-width: 0; padding-bottom: 12px;
+  }
+  #view-progress .feature-left .eyebrow {
+    grid-column: 1 / -1; min-width: 0; white-space: normal;
+    font-size: 8px; line-height: 1.6; letter-spacing: .12em;
+  }
+  #view-progress .feature-no { font-size: 56px; }
+  #view-progress .feature-no-cap { align-self: center; line-height: 1.6; }
+  #view-progress .feature-main { min-width: 0; }
+  #view-progress .feature-main h2 { font-size: clamp(18px, 5.2vw, 20px); }
+  #view-progress .feature-main p { font-size: 12px; line-height: 1.85; }
+
+  /* 介绍影像：保持 16:9，小屏标题避免单字孤行 */
+  .intro-inner { padding: 20px 16px 48px; }
+  .intro-head h1 { font-size: clamp(26px, 7.4vw, 32px); line-height: 1.18; }
+  .intro-head p { font-size: 12px; line-height: 1.85; }
+  .intro-player { border-radius: 12px; }
+  .intro-player video { aspect-ratio: 16 / 9; }
+  .intro-chapters div { padding: 16px; }
+  .intro-chapters p { font-size: 12px; }
+
+  /* 表格保留局部横滑，不扩大页面宽度 */
+  .audit-table-wrap, .ver-table-wrap, .pass-table {
+    max-width: 100%; overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 互动展廊与翻面按钮 */
+  .kb-ring-bar { flex-wrap: wrap; gap: 8px; }
+  .kb-ring-bar button, .kb-ring-tune { min-height: 44px; min-width: 56px; }
+  .kb-holo-flip { width: 40px; height: 40px; }
+  .kb-holo-flip::after {
+    content: ''; position: absolute; inset: -2px; border-radius: 50%;
+  }
+
+  /* 飞行详情：扩大有效宽度、关闭按钮与正文可读性 */
+  .modal-backdrop { padding: 12px; }
+  .modal {
+    width: 100%; max-height: calc(100dvh - 24px);
+    border-radius: 14px;
+  }
+  .modal-close {
+    top: 10px; right: 10px; width: 44px; height: 44px;
+    color: #fff; background: rgba(0,0,0,.78); font-size: 22px;
+  }
+  .modal-scroll { padding: 20px 16px; overscroll-behavior: contain; }
+  .modal-hero h2 { font-size: clamp(22px, 7vw, 28px); }
+  .modal-sub, .modal-card p { font-size: 12px; }
+
+  /* 开场操作在窄屏同样保持完整触控区域 */
+  html body button#sp-enter.op-enter { min-height: 48px; }
+  html body button#sp-skip.op-skip {
+    min-width: 64px; min-height: 44px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+}
+
+@media (max-width: 360px) {
+  /* 极窄屏优先保留当前位置与三个核心操作 */
+  .appbar { padding-left: 10px; padding-right: 10px; }
+  .appbar .brand { display: none; }
+  .statusbar #render-count { display: none; }
+  #view-orbit .head-links .text-link { padding-left: 7px; padding-right: 7px; font-size: 9px; }
+  #view-orbit .orbit-dock { left: 10px; right: 10px; }
+  #view-orbit .orbit-dock .timebar { padding-left: 8px; padding-right: 8px; gap: 8px; }
+  #view-orbit .orbit-dock .orbit-hint { max-width: 52%; }
+  .intro-head h1 { font-size: 26px; letter-spacing: -.055em; }
+  .launch-filter-label { width: 42px; font-size: 9px; }
+}

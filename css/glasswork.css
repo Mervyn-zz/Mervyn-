@@ -1,0 +1,176 @@
+/* ============================================================
+   GLASSWORK · 液态玻璃材质层
+   来源：kubai087/glasswork (MIT)，经 kubai-liquid-glass 技能接入。
+   材质只改变表面，不改变布局：仅覆盖 background / backdrop-filter /
+   box-shadow / color 四项；圆角、间距、字体、图标、文案一律沿用原设计。
+   本站为单一纯黑主题（无明暗切换），全部表面统一使用 dark 材质：
+   深色玻璃 + 浅色墨色 + 边缘折射 + 厚板斜面高光。
+   ============================================================ */
+
+/* ---- 可过渡的材质令牌：@property 让表面在状态间平滑滑动 ---- */
+@property --m-tint   { syntax: '<color>';  inherits: true; initial-value: #1e1e22; }
+@property --m-k      { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --m-thin   { syntax: '<number>'; inherits: true; initial-value: 0.16; }
+@property --m-dense  { syntax: '<number>'; inherits: true; initial-value: 0.38; }
+@property --m-blur   { syntax: '<number>'; inherits: true; initial-value: 2; }
+@property --m-sat    { syntax: '<number>'; inherits: true; initial-value: 1.6; }
+@property --m-bri    { syntax: '<number>'; inherits: true; initial-value: 0.8; }
+@property --m-con    { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --m-catch  { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --m-bevel  { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --m-shadow { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --density  { syntax: '<number>'; inherits: true; initial-value: 0.35; }
+@property --keep     { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --floor    { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --ink      { syntax: '<color>';  inherits: true; initial-value: rgba(255,255,255,.94); }
+@property --ink-2    { syntax: '<color>';  inherits: true; initial-value: rgba(235,235,245,.64); }
+@property --ink-solid{ syntax: '<color>';  inherits: true; initial-value: #ffffff; }
+@property --ink-a    { syntax: '<number>'; inherits: true; initial-value: 0.94; }
+@property --well     { syntax: '<color>';  inherits: true; initial-value: rgba(255,255,255,.22); }
+@property --row-hover{ syntax: '<color>';  inherits: true; initial-value: rgba(255,255,255,.08); }
+@property --row-active{ syntax: '<color>'; inherits: true; initial-value: rgba(255,255,255,.14); }
+
+:root {
+  /* Glasswork 的 1 个设计单位，尺寸全部从它派生 */
+  --u: 1px;
+  /* dark 材质数值（本站默认；保留 light 数值以便将来实现明暗主题时切换） */
+  --l-tint: #ffffff; --l-k: 1; --l-thin: .06; --l-dense: .22; --l-blur: 2;
+  --l-sat: 1.8; --l-bri: 1.06; --l-con: 1; --l-catch: 1; --l-bevel: 1; --l-shadow: 1;
+  --d-tint: #1e1e22; --d-k: 1; --d-thin: .16; --d-dense: .38; --d-blur: 2;
+  --d-sat: 1.6; --d-bri: .8; --d-con: 1; --d-catch: 1; --d-bevel: 1; --d-shadow: 1;
+}
+
+/* ---- dark 材质：smoky glass + 浅色墨色 ---- */
+.glass,
+.glass[data-kind="dark"] {
+  --m-tint: var(--d-tint, #1e1e22);
+  --m-k: var(--d-k, 1);
+  --m-thin: var(--d-thin, .16);
+  --m-dense: var(--d-dense, .38);
+  --m-blur: var(--d-blur, 2);
+  --m-sat: var(--d-sat, 1.6);
+  --m-bri: var(--d-bri, .8);
+  --m-con: var(--d-con, 1);
+  --m-catch: var(--d-catch, 1);
+  --m-bevel: var(--d-bevel, 1);
+  --m-shadow: var(--d-shadow, 1);
+  --ink: rgba(255,255,255,.94);
+  --ink-2: rgba(235,235,245,.64);
+  --ink-solid: #ffffff;
+  --ink-a: .94;
+  --well: rgba(255,255,255,.22);
+  --row-hover: rgba(255,255,255,.08);
+  --row-active: rgba(255,255,255,.14);
+  --blend: plus-lighter;
+}
+
+/* ---- light 材质：保留接口，当前主题不使用 ---- */
+.glass[data-kind="light"] {
+  --m-tint: var(--l-tint, #ffffff);
+  --m-k: var(--l-k, 1);
+  --m-thin: var(--l-thin, .06);
+  --m-dense: var(--l-dense, .22);
+  --m-blur: var(--l-blur, 2);
+  --m-sat: var(--l-sat, 1.8);
+  --m-bri: var(--l-bri, 1.06);
+  --m-con: var(--l-con, 1);
+  --m-catch: var(--l-catch, 1);
+  --m-bevel: var(--l-bevel, 1);
+  --m-shadow: var(--l-shadow, 1);
+  --ink: rgba(0,0,0,.86);
+  --ink-2: rgba(60,60,67,.7);
+  --ink-solid: #000000;
+  --ink-a: .86;
+  --well: rgba(0,0,0,.15);
+  --row-hover: rgba(0,0,0,.06);
+  --row-active: rgba(0,0,0,.1);
+  --blend: multiply;
+}
+
+/* ---- 四项材质声明（覆盖原样式的 background / backdrop-filter / box-shadow / color）---- */
+.glass:not(.active):not([aria-selected="true"]):not([data-no-glass]) {
+  --veil-k: min(1, var(--m-k));
+  --tint-a: min(.95, max(var(--floor), calc((var(--m-thin) + (var(--m-dense) - var(--m-thin)) * var(--density)) * var(--m-k))));
+  --filter:
+    blur(calc(var(--m-blur) * var(--u)))
+    saturate(var(--m-sat))
+    contrast(calc(1 + (var(--m-con) - 1) * var(--veil-k)))
+    brightness(calc(1 + (var(--m-bri) - 1) * var(--veil-k)))
+    saturate(var(--keep));
+
+  color: var(--ink) !important;
+  background: color-mix(in srgb, var(--m-tint) calc(var(--tint-a) * 100%), transparent) !important;
+  -webkit-backdrop-filter: var(--filter) !important;
+  backdrop-filter: var(--filter) var(--glass-lens,) !important;
+  isolation: isolate;
+  will-change: var(--redraw, auto);
+
+  /* dark 玻璃：边缘受光更弱，轮廓与阴影更重；斜面为贴边的柔和色带 */
+  box-shadow:
+    inset var(--u) var(--u) calc(.5 * var(--u)) calc(-.5 * var(--u)) rgb(255 255 255 / calc(.46 * var(--m-catch))),
+    inset calc(-1 * var(--u)) calc(-1 * var(--u)) calc(.5 * var(--u)) calc(-.5 * var(--u)) rgb(255 255 255 / calc(.18 * var(--m-catch))),
+    inset 0 0 0 calc(.5 * var(--u)) rgb(255 255 255 / calc(.06 * var(--m-catch))),
+    0 0 0 calc(.5 * var(--u)) rgb(0 0 0 / calc(.28 * var(--m-shadow))),
+    0 calc(4 * var(--u)) calc(14 * var(--u)) rgb(0 0 0 / calc(.22 * var(--m-shadow))),
+    inset 0 calc(6 * var(--u)) calc(8 * var(--u)) calc(-6 * var(--u)) rgb(255 255 255 / calc(.18 * var(--veil-k) * var(--m-bevel))),
+    inset calc(4 * var(--u)) 0 calc(8 * var(--u)) calc(-6 * var(--u)) rgb(255 255 255 / calc(.07 * var(--veil-k) * var(--m-bevel))),
+    inset calc(-4 * var(--u)) 0 calc(8 * var(--u)) calc(-6 * var(--u)) rgb(255 255 255 / calc(.04 * var(--veil-k) * var(--m-bevel))),
+    inset 0 calc(-6 * var(--u)) calc(8 * var(--u)) calc(-6 * var(--u)) rgb(0 0 0 / calc(.08 * var(--veil-k) * var(--m-bevel))) !important;
+
+  transition:
+    --m-tint 620ms ease, --m-k 620ms ease, --m-thin 620ms ease, --m-dense 620ms ease,
+    --m-blur 620ms ease, --m-sat 620ms ease, --m-bri 620ms ease, --m-con 620ms ease,
+    --m-catch 620ms ease, --m-bevel 620ms ease, --m-shadow 620ms ease,
+    --density 500ms ease, --keep 500ms ease, --floor 500ms ease,
+    --ink 620ms ease, --ink-2 620ms ease, --ink-solid 620ms ease, --ink-a 620ms ease,
+    box-shadow 620ms ease;
+}
+
+/* 纯色填充的选中态回退：白底黑字是设计语言，保持不变 */
+.glass.active,
+.glass[aria-selected="true"] {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+/* 胶囊形（导航条、指示条、圆形/胶囊按钮）保持圆端，superellipse 会把端部压平 */
+.glass[data-pill] { corner-shape: round; }
+
+/* WebKit（Safari 与所有 iOS 浏览器）：带 backdrop-filter 的超椭圆在真机不绘制，
+   退回普通圆角；玻璃内的文字与图标按墨色混合 */
+[data-engine="webkit"] .glass { corner-shape: round; }
+.glass .ink,
+.glass .ink-2 { mix-blend-mode: var(--blend); }
+.glass .ink-2 { color: var(--ink-2); }
+.glass svg.ink,
+.glass .ink svg { color: var(--ink-solid); opacity: var(--ink-a); }
+
+/* WebGL 折射背景由 refract.js 绘制时，玻璃本身不再叠加 backdrop-filter */
+[data-refract="webgl"] .glass {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 降低透明度偏好：同色调的实心表面 */
+@media (prefers-reduced-transparency: reduce) {
+  .glass:not(.active):not([aria-selected="true"]) {
+    background: color-mix(in srgb, var(--m-tint) 96%, transparent) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* 强制颜色模式：Canvas 底 + CanvasText 边框 */
+@media (forced-colors: active) {
+  .glass:not(.active):not([aria-selected="true"]) {
+    border: 1px solid CanvasText;
+    background: Canvas !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* WebGL 折射画布：位于三维地球之上、所有控件之下 */
+.glasswork-refraction {
+  position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  width: 100%; height: 100%; display: block;
+}

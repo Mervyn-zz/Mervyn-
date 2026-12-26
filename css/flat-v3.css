@@ -1,0 +1,150 @@
+/* ============================================================
+   FLAT V3 · 自然克制的扁平化层
+   规则：仅底部控制坞与底栏保留液态玻璃；其余区域改为扁平深色表面。
+   目标：更高的正文对比度、更稳定的信息层级、更少的模板化光效。
+   本层最后加载，只覆盖视觉表现，不改变 DOM、ID 与交互逻辑。
+   ============================================================ */
+
+:root {
+  --muted: #b8b8c0;
+  --dim: #8c8c96;
+  --line: rgba(255, 255, 255, .16);
+  --line-soft: rgba(255, 255, 255, .09);
+  --fs-display: clamp(42px, 5vw, 60px);
+  --fs-h1: clamp(30px, 3.6vw, 44px);
+}
+
+/* ---------------- 1. 全站移除毛玻璃 ----------------
+   用一个不存在的 ID 提升特异性，确保覆盖此前各层中的
+   .liquid-btn / .glass / 组件级 !important 声明。 */
+html body *:not(#wb-glass-exempt) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ---------------- 2. Glasswork 表面转扁平 ---------------- */
+html body .glass:not(.active):not([aria-selected="true"]):not([data-no-glass]) {
+  --m-tint: #0e0f14;
+  --m-blur: 0;
+  --m-sat: 1;
+  --m-bri: 1;
+  --m-con: 1;
+  --m-catch: 0;
+  --m-bevel: 0;
+  --m-shadow: 0;
+  --floor: 1;
+  --ink: #f7f7f8;
+  --ink-2: #d4d4da;
+  color: #f7f7f8 !important;
+  background: #0e0f14 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 卡片与面板保留一道极细内描边，替代玻璃边缘 */
+html body .glass:is(.arch-panel, .lab-panel-card, .pass-card, .pass-detail,
+  .kpi, .arch-kpi, .lab-kpi, .launch-kpi, .about-fact, .site-card,
+  .type-card, .fh-card, .gen-card, .mc-card, .ver-matrix, .drawer,
+  .chain-panel, .modal, .toast):not(.active):not([aria-selected="true"]):not([data-no-glass]) {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .085) !important;
+}
+
+/* ---------------- 3. 按钮：无边框、无高光层 ---------------- */
+html body button.liquid-btn:not(.active):not([aria-selected="true"]):not(.ver-card):not(.launch-card):not(.reel-card):not(.site-card):not(.type-card):not(.fh-card):not(.kb-ring-card):not(.arch-matrix-cell) {
+  background: #15161d !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #e9e9ee !important;
+}
+html body .lg-edge,
+html body .lg-glint { display: none !important; }
+
+/* ---------------- 4. 底部区域：唯一保留液态玻璃的地方 ---------------- */
+html body #mobile-nav {
+  -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
+  backdrop-filter: blur(18px) saturate(155%) !important;
+  background: linear-gradient(180deg, rgba(26, 28, 40, .82), rgba(10, 11, 18, .94)) !important;
+  border-top: 1px solid rgba(255, 255, 255, .16) !important;
+  box-shadow: 0 -10px 32px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .14) !important;
+}
+html body #orbit-dock .timebar,
+html body #orbit-dock .legend {
+  -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+  backdrop-filter: blur(16px) saturate(145%) !important;
+  background: rgba(10, 11, 18, .66) !important;
+  border: 1px solid rgba(255, 255, 255, .14) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .12) !important;
+}
+/* 冲击波的 Chromium 轻微弯折仍保留 */
+html body .kb-shock-lens.on {
+  -webkit-backdrop-filter: url(#kb-shock-displace) !important;
+  backdrop-filter: url(#kb-shock-displace) !important;
+}
+
+/* ---------------- 5. 正文层：去渐变、提对比、稳住层级 ---------------- */
+html body #view-pass,
+html body #view-progress,
+html body #view-launches,
+html body #view-about,
+html body #view-versions,
+html body #view-architecture,
+html body #view-lab,
+html body #view-cadence,
+html body #view-facilities,
+html body #view-insights {
+  background: #07080c !important;
+}
+
+body {
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: .005em;
+}
+.eyebrow { letter-spacing: .16em; color: var(--muted); }
+.arch-head p, .lab-head p, .launch-head p, .progress-head p,
+.about-lead, .audit-intro { font-size: 13px; line-height: 1.9; color: #d6d6dc; }
+.lab-note, .arch-note, .pass-note, .about-prose p, .launch-desc,
+.audit-table td, .disclaimer p, .chain-intro {
+  font-size: 12px; line-height: 1.9; color: var(--muted);
+}
+.about-prose .about-lead { font-size: 15px; color: #eeeef2; }
+.arch-head h1, .lab-head h1, .launch-head h1, .progress-head h1 { font-weight: 300; letter-spacing: -.035em; }
+.big-number b { font-size: var(--fs-display); letter-spacing: -.045em; }
+
+/* ---------------- 6. 留白与分区 ---------------- */
+@media (min-width: 761px) {
+  html body .arch-inner,
+  html body .lab-inner,
+  html body .launch-inner,
+  html body .progress-inner,
+  html body .about-inner,
+  html body .pass-inner { padding-left: 36px; padding-right: 36px; }
+  html body #view-versions .ver-shell { width: min(1160px, calc(100% - 72px)) !important; }
+  html body .arch-panel,
+  html body .lab-panel-card,
+  html body .pass-card,
+  html body .pass-detail { padding: 24px 26px; }
+}
+@media (max-width: 760px) {
+  html body .arch-panel,
+  html body .lab-panel-card,
+  html body .pass-card,
+  html body .pass-detail { padding: 18px 16px; }
+  html body .lab-note,
+  html body .arch-note,
+  html body .about-prose p,
+  html body .audit-table td { font-size: 12px; }
+}
+
+/* 背景保持极弱，避免整屏彩色渐变带来的模板感 */
+html body .liquid-bg { opacity: .18; }
+html body .lb-orb { animation: none !important; }
+html body .lb-mesh,
+html body .lb-grain { opacity: .12; }
+
+/* ---------------- 7. 降级 ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  html body #mobile-nav,
+  html body #orbit-dock .timebar,
+  html body #orbit-dock .legend { transition: none !important; }
+}

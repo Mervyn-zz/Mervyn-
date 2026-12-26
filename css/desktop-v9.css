@@ -1,0 +1,275 @@
+/* ============================================================
+   DESKTOP V9 · 桌面端轨道页精致化
+   仅在 >900px（桌面导航断点）生效，不触碰移动端二级菜单。
+   原则：不动 DOM / 不动交互，只强化层级、对比与玻璃质感。
+   ============================================================ */
+
+@media (min-width: 901px) {
+
+  /* ---------- 1. 左侧导航：层次更清晰 ---------- */
+  #nav-rail {
+    background: linear-gradient(180deg, rgba(10, 11, 16, .9), rgba(7, 8, 12, .94));
+    border-right: 1px solid var(--line-soft);
+  }
+  #nav-rail .rail-top {
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  #nav-rail .rail-label {
+    color: var(--dim);
+    letter-spacing: .16em;
+  }
+  #nav-rail .tab {
+    border-radius: 11px;
+    transition: background var(--dur-sm) var(--ease-swift), color var(--dur-sm), transform var(--dur-sm);
+  }
+  #nav-rail .tab:hover { background: rgba(255, 255, 255, .05); transform: translateX(2px); }
+  #nav-rail .tab.active {
+    background: linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .07)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 22px rgba(0, 0, 0, .3) !important;
+  }
+  #nav-rail .subtab {
+    color: var(--muted);
+    border-radius: 9px;
+    transition: color var(--dur-sm), background var(--dur-sm);
+  }
+  #nav-rail .subtab:hover { color: var(--ink); background: rgba(255, 255, 255, .04); }
+  #nav-rail .subtab.active { color: #fff; font-weight: 600; }
+  #nav-rail .rail-foot {
+    border-top: 1px solid var(--line-soft);
+    padding-top: 12px;
+    letter-spacing: .12em;
+  }
+
+  /* ---------- 2. 头部大数字区：卡片化收拢 + 层级推进 ---------- */
+  #view-orbit .constellation-head {
+    top: calc(var(--bar-h) + 26px);
+    left: 28px;
+    padding: 18px 20px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-line-soft);
+    background: linear-gradient(180deg, rgba(14, 15, 21, .66), rgba(8, 9, 14, .5));
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .09);
+  }
+  #view-orbit .head-top .eyebrow {
+    font-size: 10px;
+    letter-spacing: .26em;
+    color: var(--muted);
+  }
+  #view-orbit .live-pill {
+    border: 1px solid rgba(83, 217, 138, .28);
+    background: rgba(83, 217, 138, .08);
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: var(--green);
+    font-size: 9px;
+    letter-spacing: .08em;
+  }
+  #view-orbit .big-number b {
+    font-size: var(--fs-display);
+    letter-spacing: -.05em;
+    background: linear-gradient(180deg, #fff, #b9bcc6);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  #view-orbit .big-number span {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  #view-orbit .head-links { gap: 8px; }
+  #view-orbit .head-links .text-link {
+    border-radius: 999px;
+    padding: 7px 13px;
+    background: rgba(255, 255, 255, .045);
+    border-color: var(--line);
+    font-size: 10px;
+    transition: border-color .25s, background .25s, color .25s, transform .3s var(--ease);
+  }
+  #view-orbit .head-links .text-link:hover {
+    border-color: var(--line-strong);
+    background: rgba(255, 255, 255, .09);
+  }
+  #view-orbit .head-sub {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+    color: var(--dim);
+    font-size: 9.5px;
+  }
+  #view-orbit .mini-tag {
+    border-radius: 999px;
+    padding: 4px 9px;
+    border-color: var(--line);
+    background: rgba(255, 255, 255, .03);
+  }
+
+  /* ---------- 3. 筛选条：拉开主次，胶囊化 ---------- */
+  #view-orbit .filter-strip {
+    top: calc(var(--bar-h) + 210px);
+    gap: 14px;
+    align-items: center;
+  }
+  #view-orbit .f-group {
+    padding: 3px;
+    border: 1px solid var(--glass-line-soft);
+    border-radius: 999px;
+    background: rgba(10, 11, 16, .55);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  #view-orbit .f-group button {
+    border: 0;
+    border-radius: 999px;
+    padding: 6px 13px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10px;
+  }
+  #view-orbit .f-group button:hover { color: #fff; }
+  #view-orbit .f-group button.active {
+    background: #fff;
+    color: #000;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .28);
+  }
+  #view-orbit .chip {
+    border-radius: 999px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, .03);
+    border-color: var(--line-soft);
+  }
+  #view-orbit .chip:hover { border-color: var(--line-strong); color: #fff; }
+  #view-orbit .chip.active {
+    background: #fff; color: #000; border-color: #fff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .28);
+  }
+
+  /* ---------- 4. 底部控制坞：玻璃卡片化 + 栅格对齐 ---------- */
+  #view-orbit .orbit-dock { left: 28px; right: 28px; bottom: 22px; }
+  #view-orbit .orbit-dock .timebar {
+    left: 0; right: 0;
+    border: 1px solid var(--glass-line);
+    border-radius: 14px;
+    padding: 10px 14px;
+    gap: 16px;
+    background: rgba(12, 13, 19, .72);
+    -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, .44), inset 0 1px 0 rgba(255, 255, 255, .12);
+  }
+  #view-orbit .orbit-dock .timebar .play-btn {
+    width: 30px; height: 30px;
+    border-color: var(--line-strong);
+    background: rgba(255, 255, 255, .05);
+  }
+  #view-orbit .orbit-dock .timebar .play-btn:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+  #view-orbit .orbit-dock .time-info small { letter-spacing: .14em; }
+  #view-orbit .orbit-dock .speed-group {
+    padding: 2px;
+    border: 1px solid var(--line-soft);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .22);
+  }
+  #view-orbit .orbit-dock .speed-group button {
+    border: 0;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 9px;
+    color: var(--muted);
+    background: transparent;
+  }
+  #view-orbit .orbit-dock .speed-group button:hover { color: #fff; }
+  #view-orbit .orbit-dock .speed-group button.active {
+    background: #fff; color: #000; font-weight: 600;
+  }
+  #view-orbit .orbit-dock .outline-btn {
+    border-radius: 999px;
+    padding: 6px 13px;
+    border-color: var(--line-strong);
+    background: rgba(255, 255, 255, .04);
+  }
+  #view-orbit .orbit-dock .outline-btn:hover { background: rgba(255, 255, 255, .1); }
+
+  #view-orbit .orbit-dock .legend {
+    align-self: center;
+    padding: 11px 14px;
+    border: 1px solid var(--glass-line-soft);
+    border-radius: 14px;
+    background: rgba(10, 11, 16, .6);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .08);
+    line-height: 2;
+    font-size: 9px;
+  }
+  #view-orbit .orbit-dock .legend-title { letter-spacing: .2em; }
+  #view-orbit .orbit-dock .legend-item i {
+    width: 6px; height: 6px;
+    box-shadow: 0 0 6px currentColor;
+  }
+
+  #view-orbit .orbit-dock .orbit-foot { left: 0; right: 0; align-items: center; }
+  #view-orbit .orbit-dock .orbit-hint { font-size: 9.5px; line-height: 1.8; }
+  #view-orbit .orbit-dock .pass-entry {
+    border-radius: 999px;
+    padding: 9px 15px;
+    border-color: var(--line-strong);
+    background: rgba(255, 255, 255, .05);
+    transition: background .25s, border-color .25s, transform .3s var(--ease);
+  }
+  #view-orbit .orbit-dock .pass-entry:hover {
+    background: rgba(255, 255, 255, .11);
+    border-color: #fff;
+  }
+
+  /* ---------- 5. 抽屉面板：更精致的玻璃质感 ---------- */
+  #view-orbit .drawer {
+    border-radius: 16px;
+    border: 1px solid var(--glass-line);
+    background: linear-gradient(180deg, rgba(16, 17, 24, .96), rgba(9, 10, 15, .98));
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 255, 255, .08);
+  }
+  #view-orbit .drawer-head { padding: 20px 20px 16px; }
+  #view-orbit .drawer-head h3 { font-size: 18px; }
+  #view-orbit .drawer .search-box {
+    height: 38px;
+    border-radius: 11px;
+    border-color: var(--line);
+    background: rgba(0, 0, 0, .25);
+    transition: border-color .25s, box-shadow .25s;
+  }
+  #view-orbit .drawer .search-box:focus-within {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(103, 232, 249, .12);
+  }
+  #view-orbit .sat-row {
+    border-radius: 10px;
+    margin: 1px 8px;
+    transition: background var(--dur-sm);
+  }
+  #view-orbit .sat-row:hover { background: rgba(255, 255, 255, .05); }
+  #view-orbit .sat-row.active { background: rgba(255, 255, 255, .1); }
+  #view-orbit .sat-row.active::before { left: 8px; border-radius: 2px; }
+  #view-orbit .drawer .list-meta { padding: 0 20px 12px; }
+
+  /* 详情抽屉：统计卡与图示更精致 */
+  #view-orbit #detail-panel .stat-grid { border-radius: 12px; }
+  #view-orbit #detail-panel .stat b { font-size: 27px; }
+  #view-orbit #detail-panel .orbit-diagram {
+    border-radius: 12px;
+    border: 1px solid var(--line-soft);
+    background: rgba(0, 0, 0, .18);
+  }
+
+  /* ---------- 6. 底部一级导航胶囊：轻量增强 ---------- */
+  .tabbar {
+    box-shadow: 0 20px 54px rgba(0, 0, 0, .56), inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 -1px 0 rgba(255, 255, 255, .05);
+  }
+
+  /* ---------- 7. 减弱动效 ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    #nav-rail .tab, #nav-rail .subtab,
+    #view-orbit .constellation-head,
+    #view-orbit .orbit-dock .timebar,
+    #view-orbit .orbit-dock .legend { transition: none !important; }
+  }
+}

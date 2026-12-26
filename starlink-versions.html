@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星链 · 五代卫星演进</title>
+<link rel="stylesheet" href="css/glasswork.css">
+<link rel="stylesheet" href="css/flat-v3.css">
+<style>
+/* ============================================================
+   设计令牌
+   ============================================================ */
+:root{
+  --bg:#06070d;
+  --ink:#f4f6ff;
+  --ink-2:rgba(244,246,255,.66);
+  --ink-3:rgba(244,246,255,.4);
+  --line:rgba(255,255,255,.11);
+  --line-2:rgba(255,255,255,.06);
+  --glass:rgba(255,255,255,.055);
+  --glass-hi:rgba(255,255,255,.09);
+  --blur:22px;
+  --r:20px;
+  --r-sm:13px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  /* 与主站统一的动效时序令牌 */
+  --ease-enter:cubic-bezier(.32,.72,0,1);
+  --ease-swift:cubic-bezier(.4,0,.2,1);
+  --dur-xs:.18s;
+  --dur-sm:.28s;
+  --dur-md:.4s;
+  --dur-lg:.56s;
+  --stagger:.045s;
+  --accent:#22e0ff;
+  --accent-rgb:34,224,255;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+
+/* ============================================================
+   动态背景 · 流体光斑 + 细网格 + 噪点
+   ============================================================ */
+.ambient{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:
+    radial-gradient(1200px 800px at 75% -10%,rgba(40,32,90,.45),transparent 60%),
+    radial-gradient(900px 700px at 10% 110%,rgba(6,50,70,.42),transparent 60%),
+    #06070d;
+}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;will-change:transform}
+.orb.a{width:52vw;height:52vw;left:-8vw;top:-12vw;
+  background:radial-gradient(circle at 40% 40%,#00d5ff,transparent 68%);
+  animation:driftA 26s var(--ease) infinite alternate}
+.orb.b{width:46vw;height:46vw;right:-6vw;top:6vh;
+  background:radial-gradient(circle at 55% 45%,#7b4dff,transparent 68%);
+  animation:driftB 32s var(--ease) infinite alternate}
+.orb.c{width:40vw;height:40vw;left:34vw;bottom:-18vw;
+  background:radial-gradient(circle at 50% 50%,#ff3d9a,transparent 70%);
+  opacity:.26;animation:driftC 29s var(--ease) infinite alternate}
+.orb.d{width:34vw;height:34vw;right:12vw;bottom:-10vw;
+  background:radial-gradient(circle at 50% 50%,#1f8fff,transparent 70%);
+  opacity:.3;animation:driftD 23s var(--ease) infinite alternate}
+@keyframes driftA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(8vw,6vh,0) scale(1.15)}}
+@keyframes driftB{from{transform:translate3d(0,0,0) scale(1.1)}to{transform:translate3d(-7vw,9vh,0) scale(.95)}}
+@keyframes driftC{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-9vw,-7vh,0) scale(1.2)}}
+@keyframes driftD{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vw,-6vh,0) scale(1.1)}}
+
+.mesh{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 78%);
+  mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 78%);
+}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+
+/* ============================================================
+   布局骨架
+   ============================================================ */
+.shell{width:min(1240px,92vw);margin:0 auto;padding:64px 0 72px;position:relative}
+
+/* ---------- 标题区 ---------- */
+.masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:46px;flex-wrap:wrap}
+.eyebrow{display:flex;align-items:center;gap:11px;font:600 11px/1 var(--mono);
+  letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+h1{font-size:clamp(34px,5.4vw,64px);font-weight:640;letter-spacing:-.03em;line-height:1.05}
+h1 .thin{font-weight:300;color:var(--ink-2)}
+.lede{margin-top:18px;max-width:52ch;color:var(--ink-2);font-size:clamp(13px,1.4vw,15px);line-height:1.85}
+.span-mark{text-align:right;font:500 11px/1.9 var(--mono);letter-spacing:.16em;color:var(--ink-3)}
+.span-mark b{display:block;font-size:24px;letter-spacing:.04em;color:var(--ink-2);font-weight:500}
+
+/* ============================================================
+   玻璃卡片 · 五个版本
+   ============================================================ */
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:20px}
+
+.card{
+  position:relative;isolation:isolate;overflow:hidden;cursor:pointer;
+  display:flex;flex-direction:column;min-height:250px;
+  padding:20px 18px 18px;border-radius:var(--r);
+  border:1px solid var(--line);
+  background:linear-gradient(150deg,var(--glass-hi),var(--glass) 46%,rgba(255,255,255,.025));
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(150%);
+  backdrop-filter:blur(var(--blur)) saturate(150%);
+  box-shadow:0 16px 40px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.2);
+  color:inherit;text-align:left;font-family:inherit;
+  transition:transform .5s var(--ease),border-color .4s,box-shadow .5s var(--ease),background .4s;
+  animation:riseIn var(--dur-lg) var(--ease-enter) both;
+}
+.card:nth-child(1){animation-delay:.04s}
+.card:nth-child(2){animation-delay:.1s}
+.card:nth-child(3){animation-delay:.16s}
+.card:nth-child(4){animation-delay:.22s}
+.card:nth-child(5){animation-delay:.28s}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* 顶部折射高光：跟随鼠标的聚光 */
+.card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.16),transparent 62%);
+  opacity:0;transition:opacity .4s}
+/* 斜向高光扫带 */
+.card::after{content:"";position:absolute;left:-60%;top:0;width:45%;height:100%;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.1),transparent);
+  transform:skewX(-18deg);transition:left .75s var(--ease)}
+
+.card:hover{transform:translateY(-8px);border-color:rgba(var(--accent-rgb),.5);
+  box-shadow:0 26px 54px rgba(0,0,0,.46),0 0 0 1px rgba(var(--accent-rgb),.18),
+    0 0 34px rgba(var(--accent-rgb),.16),inset 0 1px 0 rgba(255,255,255,.2)}
+.card:hover::before{opacity:1}
+.card:hover::after{left:120%}
+
+.card.active{
+  border-color:rgba(var(--accent-rgb),.72);
+  background:linear-gradient(150deg,rgba(var(--accent-rgb),.16),rgba(var(--accent-rgb),.07) 46%,rgba(255,255,255,.03));
+  box-shadow:0 24px 56px rgba(0,0,0,.5),0 0 0 1px rgba(var(--accent-rgb),.4),
+    0 0 46px rgba(var(--accent-rgb),.26),inset 0 1px 0 rgba(255,255,255,.24);
+  transform:translateY(-6px)
+}
+.card.active::before{opacity:1}
+
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card-code{font:600 11px/1 var(--mono);letter-spacing:.18em;color:var(--ink-3)}
+.card-dot{width:7px;height:7px;border-radius:50%;background:rgba(var(--accent-rgb),.9);
+  box-shadow:0 0 12px 2px rgba(var(--accent-rgb),.6)}
+.card:not(.active) .card-dot{background:rgba(255,255,255,.22);box-shadow:none}
+
+/* 卫星小图 */
+.icon{height:64px;display:flex;align-items:center;justify-content:center;margin:2px 0 14px}
+.icon svg{width:100%;max-width:132px;height:auto;filter:drop-shadow(0 0 10px rgba(var(--accent-rgb),.42));
+  transition:filter .4s,transform .5s var(--ease)}
+.card:hover .icon svg,.card.active .icon svg{transform:translateY(-2px) scale(1.03);
+  filter:drop-shadow(0 0 18px rgba(var(--accent-rgb),.65))}
+
+.card-name{font-size:17px;font-weight:620;letter-spacing:-.01em;margin-bottom:6px}
+.card-role{font-size:12px;line-height:1.6;color:var(--ink-2);min-height:38px}
+.card-foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:100px;
+  font-size:10.5px;letter-spacing:.02em;color:var(--ink-2);
+  background:rgba(255,255,255,.05);border:1px solid var(--line-2)}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);font-style:normal}
+
+/* SVG 上色 */
+.panel{fill:rgba(var(--accent-rgb),.14);stroke:rgba(var(--accent-rgb),.6);stroke-width:1.4}
+.grid-l{stroke:rgba(var(--accent-rgb),.32);stroke-width:1}
+.body{fill:rgba(var(--accent-rgb),.26);stroke:var(--accent);stroke-width:1.5}
+.line{stroke:var(--accent);stroke-width:1.4;fill:none;stroke-linecap:round}
+
+/* ============================================================
+   详情面板
+   ============================================================ */
+.detail{
+  position:relative;overflow:hidden;display:grid;grid-template-columns:300px 1fr;gap:34px;
+  padding:34px 38px;border-radius:24px;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(255,255,255,.075),rgba(255,255,255,.03) 55%,rgba(255,255,255,.02));
+  -webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);
+  box-shadow:0 24px 60px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:border-color .5s,box-shadow .5s;
+}
+.detail.show{animation:detailIn var(--dur-md) var(--ease-enter)}
+@keyframes detailIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* 左侧视觉 */
+.visual{position:relative;min-height:230px;border-radius:18px;overflow:hidden;
+  border:1px solid var(--line-2);
+  background:radial-gradient(120% 120% at 50% 30%,rgba(var(--accent-rgb),.16),rgba(0,0,0,.25) 62%);
+  display:flex;align-items:center;justify-content:center}
+.ring{position:absolute;width:210px;height:210px;border-radius:50%;
+  border:1px solid rgba(var(--accent-rgb),.22);border-top-color:rgba(var(--accent-rgb),.7);
+  box-shadow:0 0 40px rgba(var(--accent-rgb),.14),inset 0 0 30px rgba(var(--accent-rgb),.08);
+  animation:spin 18s linear infinite}
+.ring.two{width:280px;height:280px;border-style:dashed;border-color:rgba(var(--accent-rgb),.13);
+  border-bottom-color:rgba(var(--accent-rgb),.32);animation-duration:30s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.visual .big-sat{position:relative;width:74%;max-width:300px;filter:drop-shadow(0 0 20px rgba(var(--accent-rgb),.55));
+  animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+.visual .vcode{position:absolute;left:16px;bottom:12px;font:600 12px/1 var(--mono);
+  letter-spacing:.2em;color:rgba(var(--accent-rgb),.85)}
+
+/* 右侧内容 */
+.d-body{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.d-kicker{font:600 11px/1 var(--mono);letter-spacing:.26em;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+.d-name{font-size:clamp(24px,3vw,34px);font-weight:640;letter-spacing:-.02em;line-height:1.15}
+.d-role{margin-top:8px;color:var(--ink-2);font-size:14px;line-height:1.7}
+.d-sec{margin-top:24px}
+.d-sec h3{font:600 10.5px/1 var(--mono);letter-spacing:.24em;color:var(--ink-3);text-transform:uppercase;margin-bottom:13px}
+.points{list-style:none;display:grid;gap:10px}
+.points li{position:relative;padding-left:20px;font-size:13.5px;line-height:1.6;color:var(--ink);animation:pointIn var(--dur-sm) var(--ease-enter) both}
+.points li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;
+  background:rgba(var(--accent-rgb),.85);box-shadow:0 0 10px rgba(var(--accent-rgb),.6)}
+.points li:nth-child(2){animation-delay:.05s}
+.points li:nth-child(3){animation-delay:.1s}
+.points li:nth-child(4){animation-delay:.15s}
+@keyframes pointIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{padding:7px 12px;border-radius:100px;font-size:11.5px;color:var(--ink-2);
+  border:1px solid rgba(var(--accent-rgb),.28);background:rgba(var(--accent-rgb),.08)}
+.d-status{display:inline-flex;align-self:flex-start;align-items:center;gap:9px;margin-top:22px;padding:9px 15px;border-radius:100px;
+  font-size:12px;font-weight:560;color:var(--ink);
+  background:linear-gradient(90deg,rgba(var(--accent-rgb),.2),rgba(var(--accent-rgb),.08));
+  border:1px solid rgba(var(--accent-rgb),.42);box-shadow:0 0 22px rgba(var(--accent-rgb),.14)}
+.d-status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);font-style:normal}
+
+/* ============================================================
+   页脚图例
+   ============================================================ */
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:22px;
+  font-size:11.5px;color:var(--ink-3)}
+.legend{display:flex;gap:18px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:7px;height:7px;border-radius:50%;font-style:normal}
+.dot-live{background:#2ad6a0;box-shadow:0 0 8px #2ad6a0}
+.dot-test{background:#ffbe4d;box-shadow:0 0 8px #ffbe4d}
+.dot-old{background:#8b8f9e}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media(max-width:1080px){
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .detail{grid-template-columns:250px 1fr;gap:24px;padding:28px}
+}
+@media(max-width:760px){
+  .shell{padding:40px 0 56px}
+  .masthead{margin-bottom:30px;gap:18px}
+  .span-mark{text-align:left}
+  .cards{display:flex;overflow-x:auto;gap:12px;padding:4px 2px 14px;
+    scroll-snap-type:x mandatory;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 76vw;min-height:230px;scroll-snap-align:center}
+  .detail{grid-template-columns:1fr;gap:22px;padding:22px}
+  .visual{min-height:190px}
+  .ring{width:170px;height:170px}
+  .ring.two{width:220px;height:220px}
+  .d-name{font-size:26px}
+}
+@media(max-width:420px){
+  .card{flex-basis:84vw}
+  .points li{font-size:12.5px}
+}
+/* 手机版触控与可读性优化 */
+@media(max-width:760px){
+  .card,.pill,.tag{position:relative}
+  .pill::after,.tag::after{content:'';position:absolute;left:50%;top:50%;
+    width:44px;height:44px;transform:translate(-50%,-50%)}
+  .detail{padding-left:16px;padding-right:16px}
+  .points li,.matrix-table td{font-size:11.5px}
+  .matrix-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .matrix-table th:first-child,.matrix-table td:first-child{
+    position:sticky;left:0;background:rgba(8,8,12,.96);z-index:1}
+  .matrix-table th:first-child{background:#08080c}
+}
+
+/* ===== 统一液态玻璃按钮（与主站一致） ===== */
+.liquid-btn{isolation:isolate;transform-origin:center center;border-color:rgba(255,255,255,.19);
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.34),0 2px 8px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05);
+  translate:var(--lg-tx,0px) var(--lg-ty,0px);scale:var(--lg-sx,1) var(--lg-sy,1);rotate:var(--lg-rot,0deg);
+  transition:translate var(--dur-lg) cubic-bezier(.22,1.32,.36,1),scale var(--dur-lg) cubic-bezier(.22,1.32,.36,1),rotate var(--dur-lg) cubic-bezier(.22,1.32,.36,1),
+    transform var(--dur-md) var(--ease),box-shadow var(--dur-sm) var(--ease),border-color var(--dur-sm) var(--ease),background-color var(--dur-sm) var(--ease),color var(--dur-sm) var(--ease)}
+.liquid-btn:hover{border-color:rgba(255,255,255,.36);
+  box-shadow:0 14px 34px rgba(0,0,0,.42),0 3px 10px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),0 0 22px rgba(140,200,255,.14)}
+.liquid-btn.lg-dragging{z-index:6;will-change:translate,scale,rotate;
+  transition:translate .07s linear,scale .07s linear,rotate .07s linear,box-shadow .18s var(--ease),border-color .18s var(--ease);
+  border-color:rgba(255,255,255,.52);
+  box-shadow:calc(var(--lg-tx,0px)*-.7) calc(var(--lg-ty,0px)*-.7) 20px rgba(150,205,255,.22),0 22px 48px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.68),inset 0 -1px 0 rgba(255,255,255,.14)}
+.liquid-btn>.lg-glint{display:block;position:absolute;inset:0;z-index:1;margin:0!important;font-style:normal;width:auto!important;height:auto!important;
+  border-radius:inherit;pointer-events:none;
+  background:radial-gradient(135% 175% at var(--lg-x,50%) var(--lg-y,50%),rgba(255,255,255,.78),rgba(255,255,255,.26) 30%,transparent 64%),
+    linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.025) 46%,rgba(255,255,255,.12));
+  mix-blend-mode:soft-light;opacity:.42;transition:opacity .3s var(--ease)}
+.liquid-btn:hover>.lg-glint{opacity:.88}
+.liquid-btn.lg-dragging>.lg-glint{opacity:1}
+.liquid-btn>.lg-edge{display:block;position:absolute;inset:0;z-index:2;margin:0!important;font-style:normal;width:auto!important;height:auto!important;
+  box-sizing:border-box;padding:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(120,210,255,.22) 28%,rgba(255,255,255,.04) 52%,rgba(190,130,255,.28) 78%,rgba(255,255,255,.55));
+  -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);mask-composite:exclude;
+  opacity:.58;transition:opacity .3s var(--ease)}
+.liquid-btn:hover>.lg-edge{opacity:1}
+.liquid-btn.lg-dragging>.lg-edge{opacity:1;filter:drop-shadow(0 0 6px rgba(150,210,255,.6))}
+
+/* ===== 版本分类对照表：卫星版本列 ===== */
+.ver-matrix{margin:20px 0 26px;padding:28px 30px;border-radius:24px;border:1px solid var(--line);
+  background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  -webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);
+  box-shadow:0 18px 48px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)}
+.matrix-head{margin-bottom:22px}
+.matrix-head .eyebrow{font-size:10px;color:var(--accent);margin-bottom:12px}
+.matrix-head h2{font-size:clamp(20px,2.4vw,28px);font-weight:560;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
+.matrix-head p{margin:0;max-width:88ch;font-size:12.5px;line-height:1.85;color:var(--ink-2)}
+.matrix-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.18)}
+.matrix-table{width:100%;border-collapse:collapse;min-width:760px}
+.matrix-table th{position:sticky;top:0;text-align:left;padding:12px 14px;font:600 10px/1.4 var(--mono);
+  letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase;background:rgba(16,18,30,.94);border-bottom:1px solid var(--line)}
+.matrix-table td{padding:13px 14px;font-size:11.5px;line-height:1.65;color:var(--ink-2);border-bottom:1px solid var(--line-2);vertical-align:top}
+.matrix-table tbody tr:last-child td{border-bottom:0}
+.matrix-table tbody tr{transition:background .2s var(--ease)}
+.matrix-table tbody tr:hover{background:rgba(255,255,255,.045)}
+.matrix-table td:first-child{white-space:nowrap}
+.matrix-table td b{display:block;font-size:13px;font-weight:620;color:var(--ink);letter-spacing:-.01em}
+.matrix-table td span{display:block;margin-top:2px;font-size:10px;color:var(--ink-3)}
+.matrix-note{margin:14px 0 0;font-size:10.5px;line-height:1.8;color:var(--ink-3)}
+@media(max-width:760px){.ver-matrix{padding:20px 16px;border-radius:18px}.matrix-head p{font-size:11.5px}}
+
+/* ===== 圆形化与玻璃折射增强（与主站一致） ===== */
+.liquid-btn,.liquid-btn>.lg-glint,.liquid-btn>.lg-edge{border-radius:999px!important}
+.liquid-btn.card{border-radius:18px!important;-webkit-backdrop-filter:blur(var(--blur,22px)) saturate(150%)!important;backdrop-filter:blur(var(--blur,22px)) saturate(150%)!important}
+.liquid-btn{background-image:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 46%,rgba(255,255,255,.1));
+  border-color:rgba(255,255,255,.3)!important;
+  -webkit-backdrop-filter:blur(3px) saturate(145%)!important;backdrop-filter:blur(3px) saturate(145%)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.36),0 2px 7px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.04)}
+.liquid-btn:focus-visible{outline:2px solid rgba(150,215,255,.8);outline-offset:2px}
+.liquid-btn:active:not(.lg-dragging){scale:calc(var(--lg-sx,1)*.96) calc(var(--lg-sy,1)*.96);transition-duration:.12s}
+.liquid-btn.active,.liquid-btn[aria-selected="true"],.liquid-btn[aria-pressed="true"]{
+  border-color:rgba(255,255,255,.62)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16),0 10px 26px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.68),inset 0 -1px 0 rgba(255,255,255,.14)}
+.liquid-btn>.lg-glint{opacity:.36;
+  background:radial-gradient(120% 160% at var(--lg-x,50%) var(--lg-y,50%),rgba(255,255,255,.74),rgba(255,255,255,.2) 30%,transparent 62%),
+    linear-gradient(180deg,rgba(255,255,255,.16),transparent 58%)}
+.liquid-btn:hover>.lg-glint{opacity:.8}
+.liquid-btn.lg-dragging>.lg-glint{opacity:1}
+.liquid-btn>.lg-edge{opacity:.72}
+.liquid-btn>svg,.liquid-btn>span,.liquid-btn>i:not(.lg-glint):not(.lg-edge){position:relative;z-index:3}
+.liquid-btn.card>.lg-glint,.liquid-btn.card>.lg-edge{display:none}
+
+/* 减少动态效果 */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- 动态背景 -->
+<div class="ambient" aria-hidden="true">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="orb d"></div>
+</div>
+<div class="mesh" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main class="shell">
+  <!-- 标题 -->
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Starlink · Constellation Generations</div>
+      <h1>星链<span class="thin"> · </span>五代卫星</h1>
+      <p class="lede">从奠定星座的第一代量产星，到星舰批量部署的 V3——按硬件代际梳理演进脉络，并给出可直接核对的版本分类表。选择任一代，查看它的定位、特点与典型场景。</p>
+    </div>
+    <div class="span-mark">EVOLUTION TIMELINE<b>2019 → NOW</b>FIVE GENERATIONS</div>
+  </header>
+
+  <!-- 版本卡片 -->
+  <nav class="cards" id="cards" aria-label="星链卫星版本"></nav>
+
+  <!-- 版本分类对照表 -->
+  <section class="ver-matrix" aria-labelledby="matrix-title">
+    <div class="matrix-head">
+      <div class="eyebrow">CLASSIFICATION MATRIX · 版本分类核对</div>
+      <h2 id="matrix-title">按硬件代际分类，不按编号区段</h2>
+      <p>此前把 Direct to Cell 当作独立一代、把优化批次称作全尺寸 V2 并不准确。下表按公开的硬件代际重新归类；编号区段只是数据代理，不是官方代际。</p>
+    </div>
+    <div class="matrix-wrap">
+      <table class="matrix-table">
+        <thead><tr><th>卫星版本</th><th>首发</th><th>判定依据</th><th>部署方式</th><th>当前状态</th></tr></thead>
+        <tbody>
+          <tr><td><b>v0.9</b><span>原型验证星</span></td><td>2019.05</td><td>Tintin A/B 与首批 60 颗，验证堆叠部署与电推进；无星间链路</td><td>猎鹰 9 号</td><td>已全部离轨</td></tr>
+          <tr><td><b>v1.0</b><span>第一代量产</span></td><td>2019.11</td><td>Ku/Ka 双频、无激光链路，Group 1 批次</td><td>猎鹰 9 号</td><td>历史 · 陆续退役</td></tr>
+          <tr><td><b>v1.5</b><span>激光链路版</span></td><td>2021</td><td>首装光星间链路；Group 2 / 3 / 4 及早期 Group 5</td><td>猎鹰 9 号</td><td>在轨 · 逐步退役</td></tr>
+          <tr><td><b>V2 Mini</b><span>Gen2 过渡主力</span></td><td>2023.02</td><td>约 800 kg、氩推进、大相控阵；D2C 为其载荷变体</td><td>猎鹰 9 号</td><td>大规模部署中</td></tr>
+          <tr><td><b>V2 Mini Optimized</b><span>容量优化批次</span></td><td>2025</td><td>在 V2 Mini 平台提升单批发射容量，仍属同一家族</td><td>猎鹰 9 号</td><td>当前主力批次</td></tr>
+          <tr><td><b>V2 Full</b><span>全尺寸第二代</span></td><td>未规模部署</td><td>约 1.25 t、7 m 级平台，原定星舰发射，仅少量验证</td><td>星舰</td><td>未进入规模部署</td></tr>
+          <tr><td><b>V3</b><span>星舰代</span></td><td>2026.09</td><td>Flight 14 首次入轨部署 26 颗，Flight 15 再部署 26 颗</td><td>星舰</td><td>早期部署 / 升轨中</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="matrix-note">口径说明：SpaceX 不逐星公布版本字段；上表按发射批次、公开技术资料与 McDowell 编目的设计分组归纳。</p>
+  </section>
+
+  <!-- 详情面板 -->
+  <section class="detail" id="detail" aria-live="polite">
+    <div class="visual" id="visual">
+      <div class="ring two"></div>
+      <div class="ring"></div>
+      <div class="big-sat" id="bigSat"></div>
+      <div class="vcode" id="vcode"></div>
+    </div>
+    <div class="d-body" id="dBody"></div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="foot">
+    <div class="legend">
+      <span><i class="dot-live"></i>大规模部署 / 主力</span>
+      <span><i class="dot-test"></i>验证与部署中</span>
+      <span><i class="dot-old"></i>历史版本 / 陆续退役</span>
+    </div>
+    <div>信息为概括性介绍 · 用于展示用途</div>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   数据：五个版本（定性、概括，不堆砌复杂参数）
+   ============================================================ */
+var VERSIONS = [
+  {
+    code:'V3 · STARSHIP', short:'V3', name:'V3 星舰代', sub:'STARSHIP GEN',
+    accent:'#22e0ff', rgb:'34,224,255',
+    role:'由星舰批量部署的高容量新一代平台',
+    tone:'test',
+    points:[
+      '2026-09 Starship Flight 14 首次入轨部署 26 颗，Flight 15 再部署 26 颗',
+      '更大的相控阵与天线口径，单星容量较 V2 Mini 大幅提升',
+      '集成 Direct to Cell 能力——这是载荷变体，不是独立代际',
+      '仅星舰可发射，目前处于早期部署与升轨阶段'
+    ],
+    status:'早期部署 / 升轨中',
+    scenes:['星舰部署','高容量骨干','手机直连能力']
+  },
+  {
+    code:'V2 MINI OPT', short:'V2m+', name:'V2 Mini 优化型', sub:'OPTIMIZED',
+    accent:'#8b6cff', rgb:'139,108,255',
+    role:'V2 Mini 平台的容量优化批次',
+    tone:'live',
+    points:[
+      '2025 年起批次，提升单次发射可交付容量',
+      '仍属 V2 Mini 家族，不是全尺寸 V2，也不是独立代际',
+      '保持猎鹰 9 号发射与激光星间链路',
+      '与早期 V2 Mini 共同构成当前部署主力'
+    ],
+    status:'主力批次',
+    scenes:['容量优化','宽带主力','全球覆盖']
+  },
+  {
+    code:'V2 · MINI', short:'V2m', name:'V2 mini', sub:'MINI',
+    accent:'#4d9dff', rgb:'77,157,255',
+    role:'猎鹰 9 号可发射的第二代主力',
+    tone:'live',
+    points:[
+      '针对猎鹰 9 号整流罩优化的 Gen2 版本，约 800 kg',
+      '配备激光星间链路，推进系统由氪改为氩',
+      '单星容量约为 V1.5 的数倍，2023 年起大规模部署',
+      '搭载 Direct to Cell 载荷的卫星仍归 V2 Mini，不算独立代际'
+    ],
+    status:'大规模部署中',
+    scenes:['宽带主力','全球覆盖','星间组网']
+  },
+  {
+    code:'V1.5', short:'V1.5', name:'V1.5', sub:'LASER LINK',
+    accent:'#2ad6a0', rgb:'42,214,160',
+    role:'首次引入激光星间链路的改进型',
+    tone:'live',
+    points:[
+      '在 V1.0 基础上增加星间激光链路',
+      '数据可经太空中继，减少地面站依赖',
+      '支撑跨洋与极地等偏远区域覆盖'
+    ],
+    status:'已部署 · 逐步退役',
+    scenes:['星间组网','跨洋覆盖']
+  },
+  {
+    code:'V1.0', short:'V1.0', name:'V1.0', sub:'FIRST GEN',
+    accent:'#ff9e5e', rgb:'255,158,94',
+    role:'奠定星座的第一代量产卫星',
+    tone:'old',
+    points:[
+      '星链首批规模化量产型号',
+      '以 Ku / Ka 频段提供宽带服务',
+      '依赖地面站，无星间链路',
+      '完成星座从 0 到 1 的验证'
+    ],
+    status:'历史版本 · 陆续退役',
+    scenes:['早期星座','宽带验证']
+  }
+];
+
+/* 一致风格的简约卫星 SVG */
+function satSVG(){
+  return ''+
+  '<svg viewBox="0 0 160 72" xmlns="http://www.w3.org/2000/svg">'+
+    '<rect class="panel" x="4"  y="19" width="48" height="34" rx="3"/>'+
+    '<rect class="panel" x="108" y="19" width="48" height="34" rx="3"/>'+
+    '<line class="grid-l" x1="20" y1="19" x2="20" y2="53"/>'+
+    '<line class="grid-l" x1="36" y1="19" x2="36" y2="53"/>'+
+    '<line class="grid-l" x1="124" y1="19" x2="124" y2="53"/>'+
+    '<line class="grid-l" x1="140" y1="19" x2="140" y2="53"/>'+
+    '<line class="grid-l" x1="4" y1="36" x2="52" y2="36"/>'+
+    '<line class="grid-l" x1="108" y1="36" x2="156" y2="36"/>'+
+    '<line class="line" x1="52" y1="36" x2="62" y2="36"/>'+
+    '<line class="line" x1="98" y1="36" x2="108" y2="36"/>'+
+    '<rect class="body" x="62" y="26" width="36" height="20" rx="3"/>'+
+    '<path class="line" d="M80 26 L80 13 M74 13 L86 13"/>'+
+    '<circle cx="80" cy="11" r="2.4" fill="var(--accent)"/>'+
+  '</svg>';
+}
+
+var cardsEl  = document.getElementById('cards');
+var detailEl = document.getElementById('detail');
+var dBody    = document.getElementById('dBody');
+var vcodeEl  = document.getElementById('vcode');
+var bigSatEl = document.getElementById('bigSat');
+var current  = -1;
+
+/* 渲染卡片 */
+VERSIONS.forEach(function(v,i){
+  var b=document.createElement('button');
+  b.className='card';
+  b.type='button';
+  b.style.setProperty('--accent',v.accent);
+  b.style.setProperty('--accent-rgb',v.rgb);
+  b.setAttribute('aria-pressed','false');
+  b.innerHTML=
+    '<div class="card-top"><span class="card-code">'+v.code+'</span><span class="card-dot"></span></div>'+
+    '<div class="icon">'+satSVG()+'</div>'+
+    '<div class="card-name">'+v.name+'</div>'+
+    '<div class="card-role">'+v.role+'</div>'+
+    '<div class="card-foot"><span class="pill"><i></i>'+v.status+'</span></div>';
+  // 聚光高光跟随鼠标
+  b.addEventListener('pointermove',function(e){
+    var r=b.getBoundingClientRect();
+    b.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    b.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+  b.addEventListener('click',function(){ select(i); });
+  cardsEl.appendChild(b);
+});
+
+/* 主题色状态 → 文案颜色（详情状态点统一用各版本强调色） */
+function select(i){
+  if(i===current) return;
+  current=i;
+  var v=VERSIONS[i];
+
+  // 卡片活动状态
+  Array.prototype.forEach.call(cardsEl.children,function(el,k){
+    var on=k===i;
+    el.classList.toggle('active',on);
+    el.setAttribute('aria-pressed',on?'true':'false');
+  });
+
+  // 详情主题色
+  detailEl.style.setProperty('--accent',v.accent);
+  detailEl.style.setProperty('--accent-rgb',v.rgb);
+  document.documentElement.style.setProperty('--accent',v.accent);
+  document.documentElement.style.setProperty('--accent-rgb',v.rgb);
+
+  // 详情内容
+  bigSatEl.innerHTML=satSVG();
+  vcodeEl.textContent=v.sub;
+  dBody.innerHTML=
+    '<div class="d-kicker">'+v.code+' &nbsp;/&nbsp; '+v.sub+'</div>'+
+    '<div class="d-name">'+v.name+'</div>'+
+    '<div class="d-role">'+v.role+'</div>'+
+    '<div class="d-sec"><h3>核心特点</h3>'+
+      '<ul class="points">'+v.points.map(function(p){return '<li>'+p+'</li>';}).join('')+'</ul>'+
+    '</div>'+
+    '<div class="tags">'+v.scenes.map(function(s){return '<span class="tag">'+s+'</span>';}).join('')+'</div>'+
+    '<div class="d-status"><i></i>'+v.status+'</div>';
+
+  // 重放轻量入场动画
+  detailEl.classList.remove('show'); void detailEl.offsetWidth; detailEl.classList.add('show');
+}
+
+/* 键盘左右切换（卡片获得焦点时） */
+cardsEl.addEventListener('keydown',function(e){
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+  e.preventDefault();
+  var next=current+(e.key==='ArrowRight'?1:-1);
+  next=(next+VERSIONS.length)%VERSIONS.length;
+  select(next);
+  cardsEl.children[next].focus();
+});
+
+/* 默认展示第二张：V2 mini（当前主力） */
+select(2);
+</script>
+<script src="js/liquid.js"></script>
+<script>
+/* Glasswork 液态玻璃：标记版本页悬浮在渐变光球上的面板类控件。
+   材质只改表面四项；布局、圆角、字体、文案保持不变。 */
+(function(){
+  var SEL='.tag,.pill,.matrix-wrap,.matrix-head,.legend,.card,.panel-card,.ver-card,.vcode,.masthead .eyebrow,button';
+  var PILL='.tag,.pill';
+  function mark(el){
+    if(!el||el.nodeType!==1||!el.matches||!el.matches(SEL))return;
+    if(el.classList.contains('glass'))return;
+    el.classList.add('glass');el.setAttribute('data-kind','dark');
+    if(el.matches(PILL))el.setAttribute('data-pill','');
+  }
+  function markAll(root){
+    if(!root)return;
+    var isDoc=root.nodeType===9;
+    if(!isDoc&&root.nodeType!==1)return;
+    if(!isDoc)mark(root);
+    var list=root.querySelectorAll?root.querySelectorAll(SEL):[];
+    for(var i=0;i<list.length;i++)mark(list[i]);
+  }
+  markAll(document);
+  if(window.MutationObserver){
+    var mo=new MutationObserver(function(rs){
+      for(var r=0;r<rs.length;r++){var ns=rs[r].addedNodes;for(var a=0;a<ns.length;a++)if(ns[a].nodeType===1)markAll(ns[a]);}
+    });
+    mo.observe(document.body,{childList:true,subtree:true});
+  }
+  window.glassworkRedraw=function(){
+    document.querySelectorAll('.glass').forEach(function(el){
+      el.style.setProperty('--redraw','transform');
+      requestAnimationFrame(function(){requestAnimationFrame(function(){el.style.removeProperty('--redraw');});});
+    });
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>STARLINK · 在轨 / 过境 / 星舰进展</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%2367e8f9' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23fff'/%3E%3Ccircle cx='29' cy='16' r='2' fill='%2367e8f9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/glasswork.css">
+<link rel="stylesheet" href="css/kubai-effects.css">
+<link rel="stylesheet" href="css/layout-v2.css">
+<link rel="stylesheet" href="css/flat-v3.css">
+<link rel="stylesheet" href="css/patch-v4.css">
+<link rel="stylesheet" href="css/hero-v5.css">
+<link rel="stylesheet" href="css/patch-v6.css">
+<link rel="stylesheet" href="css/opening-v7.css">
+<link rel="stylesheet" href="css/mobile-v8.css">
+<link rel="stylesheet" href="css/desktop-v9.css">
+</head>
+<body>
+
+<!-- ============ 全站液态玻璃动态背景 ============ -->
+<div class="liquid-bg" aria-hidden="true">
+  <div class="lb-orb a"></div><div class="lb-orb b"></div>
+  <div class="lb-orb c"></div><div class="lb-orb d"></div>
+  <div class="lb-mesh"></div><div class="lb-grain"></div>
+</div>
+
+<!-- ============ 入场开头 v7：三段式轨道叙事 ============ -->
+<div id="splash" class="splash op-splash" hidden role="dialog" aria-label="开场动画" aria-modal="true" tabindex="-1" data-phase="0">
+  <div class="op-bg" aria-hidden="true">
+    <div class="op-grid"></div>
+    <div class="op-scan"></div>
+    <div class="op-vignette"></div>
+  </div>
+
+  <div class="op-hud op-hud-a" aria-hidden="true">
+    <span class="op-hud-label">MERVYN <i>·</i> ORBITAL INTELLIGENCE</span>
+    <span class="op-hud-sub">LINK ESTABLISHING</span>
+  </div>
+  <div class="op-hud op-hud-b" aria-hidden="true">
+    <span class="op-hud-label">EST. 2026</span>
+    <span class="op-hud-sub" id="op-hud-clock">--:--:-- UTC</span>
+  </div>
+
+  <div class="op-stage">
+    <div class="op-visual" aria-hidden="true">
+      <svg class="op-orbits" viewBox="0 0 560 340" fill="none">
+        <defs>
+          <linearGradient id="opRingGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#67e8f9" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#67e8f9" stop-opacity=".92"/>
+            <stop offset="1" stop-color="#67e8f9" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="opPlanetGrad" cx=".34" cy=".28" r=".82">
+            <stop offset="0" stop-color="#2d4265"/>
+            <stop offset="1" stop-color="#0a0f1c"/>
+          </radialGradient>
+        </defs>
+        <circle class="op-planet" cx="280" cy="170" r="46" fill="url(#opPlanetGrad)"/>
+        <circle class="op-planet-halo" cx="280" cy="170" r="58" stroke="rgba(103,232,249,.34)" stroke-width="1"/>
+        <ellipse class="op-orbit-ring op-orbit-a" cx="280" cy="170" rx="220" ry="78"
+                 transform="rotate(-16 280 170)" stroke="url(#opRingGrad)" stroke-width="1.2"/>
+        <ellipse class="op-orbit-ring op-orbit-b" cx="280" cy="170" rx="164" ry="62"
+                 transform="rotate(24 280 170)" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+        <circle class="op-ping" cx="280" cy="170" r="46" stroke="#67e8f9" stroke-width="1"/>
+        <circle class="op-satellite" r="4" fill="#fff">
+          <animateMotion dur="7s" repeatCount="indefinite"
+            path="M500,170 A220,78 -16 0 1 120,170 A220,78 -16 0 1 500,170"/>
+        </circle>
+      </svg>
+      <div class="op-readout"><span>LEO / 550 KM</span><span>INCL 53.0°</span></div>
+    </div>
+
+    <div class="op-copy">
+      <p class="op-kicker">SPACEX <i>·</i> STARLINK CONSTELLATION</p>
+      <h1 class="op-title" aria-label="STARLINK">
+        <span class="op-letter" style="--i:0">S</span><span class="op-letter" style="--i:1">T</span><span class="op-letter" style="--i:2">A</span><span class="op-letter" style="--i:3">R</span><span class="op-letter" style="--i:4">L</span><span class="op-letter" style="--i:5">I</span><span class="op-letter" style="--i:6">N</span><span class="op-letter" style="--i:7">K</span>
+      </h1>
+      <div class="op-rule" aria-hidden="true"><i></i></div>
+      <p class="op-sub">在轨 <i>·</i> 过境 <i>·</i> 星舰进展</p>
+      <p class="op-meta"><b id="sp-count">0</b> OBJECTS <i>/</i> REAL-TIME TLE <i>/</i> PASS FORECAST</p>
+      <div class="op-actions">
+        <button class="op-enter" id="sp-enter" type="button">进入星座 <i>→</i></button>
+        <button class="op-skip" id="sp-skip" type="button">跳过开场</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="op-beats" aria-hidden="true">
+    <span class="op-beat-label" id="op-beat-label">01 / 建立链路</span>
+    <span class="op-beat-bars"><i></i><i></i><i></i></span>
+  </div>
+  <div class="op-progress" aria-hidden="true"><i></i></div>
+</div>
+
+<div id="globe-host" class="globe-host"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div id="globe-scrim" class="globe-scrim" aria-hidden="true"></div>
+
+<!-- 加载状态 -->
+<div id="loading" class="loading">
+  <div class="loading-inner">
+    <div class="loading-mark"><span></span><span></span><span></span></div>
+    <div class="eyebrow">ESTABLISHING ORBITAL LINK</div>
+    <p id="loading-step">校验同源全量轨道根数快照…</p>
+    <div class="progress-track"><i id="loading-bar"></i></div>
+    <div class="loading-foot"><span>STARLINK CONSTELLATION</span><span id="loading-pct">0%</span></div>
+  </div>
+</div>
+
+<!-- 顶栏 -->
+<header class="appbar">
+  <button class="circle-btn" id="bar-back" aria-label="返回实时轨道">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <div class="brand" aria-hidden="true"><span class="brand-mark"></span><b>STARLINK</b></div>
+  <nav class="crumb" id="nav-crumb" aria-label="当前位置"><span id="crumb-cat">实时轨道</span><i>/</i><span id="crumb-view">轨道视图</span></nav>
+  <div class="appbar-title" id="bar-title"><span class="t-long">STARLINK</span><span class="t-short">STARLINK</span></div>
+  <div class="appbar-right">
+    <button class="icon-toggle" id="audio-toggle" aria-label="静音" title="声音：开" aria-pressed="false">
+      <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>
+    </button>
+    <button class="replay-btn" id="replay-splash" aria-label="重播开屏动画" title="重播开屏动画">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4v7h-7"/></svg>
+      <span>重播动画</span>
+    </button>
+    <button class="dots-btn" id="more-btn" aria-label="数据链路与设置"><span></span><span></span><span></span></button>
+    <button class="circle-btn" id="refresh-btn" aria-label="刷新轨道数据">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4v7h-7"/></svg>
+    </button>
+    <button class="nav-toggle" id="nav-toggle" aria-label="打开全站导航" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><i></i></div>
+</header>
+
+<!-- 状态带：从底部上移，与顶栏组成统一的信息层 -->
+<footer class="statusbar" id="statusbar">
+  <span class="status-indicator" id="status-indicator"></span>
+  <span id="status-text">数据加载中…</span>
+  <span class="sep"></span>
+  <span id="source-text">数据源：—</span>
+  <span class="sep"></span>
+  <span id="updated-text">最后更新：—</span>
+  <span class="grow"></span>
+  <span id="render-count">—</span>
+  <button class="chain-btn" id="chain-btn" title="查看数据链路与同步状态">链路 <span class="chain-pip"></span></button>
+  <button id="status-retry" hidden>重试</button>
+</footer>
+
+<!-- 全站导航：桌面为左侧栏，移动端为抽屉；两个原导航容器整体迁入 -->
+<nav class="rail" id="nav-rail" aria-label="全站导航">
+  <div class="rail-top">
+    <span class="rail-brand">NAVIGATION <i>导航</i></span>
+    <button class="rail-close" id="nav-close" aria-label="关闭导航">×</button>
+  </div>
+  <div class="rail-label">一级栏目 <i>SECTIONS</i></div>
+  <nav class="tabbar" id="tabs" role="tablist" aria-label="一级栏目">
+    <span class="tab-indicator" id="tab-indicator"></span>
+    <button class="tab active" data-cat="orbit" data-view="orbit" role="tab" aria-selected="true">实时轨道</button>
+    <button class="tab" data-cat="film" data-view="intro" role="tab" aria-selected="false">介绍影像</button>
+    <button class="tab" data-cat="activity" data-view="launches" role="tab" aria-selected="false">版本发射活动</button>
+    <button class="tab" data-cat="about" data-view="about" role="tab" aria-selected="false">关于我</button>
+    <span class="tab-clock" id="utc-time">--:--:--</span>
+  </nav>
+  <div class="rail-label rail-label-pages">栏目内页面 <i>PAGES</i></div>
+  <nav class="subnav" id="subnav" role="tablist" aria-label="栏目内页面">
+    <span class="subnav-indicator" id="subnav-indicator"></span>
+    <button class="subtab active" data-view="orbit" role="tab" aria-selected="true">轨道视图</button>
+    <button class="subtab" data-view="versions" role="tab" aria-selected="false">卫星版本</button>
+    <button class="subtab" data-view="pass" role="tab" aria-selected="false">过境预报</button>
+    <button class="subtab" data-view="architecture" role="tab" aria-selected="false">星座架构</button>
+    <button class="subtab" data-view="launches" role="tab" aria-selected="false" hidden>发射记录</button>
+    <button class="subtab" data-view="progress" role="tab" aria-selected="false" hidden>项目进展</button>
+    <button class="subtab" data-view="lab" role="tab" aria-selected="false" hidden>任务实验室</button>
+    <button class="subtab" data-view="reel" role="tab" aria-selected="false" hidden>官方影像馆</button>
+    <button class="subtab" data-view="cadence" role="tab" aria-selected="false" hidden>发射节奏</button>
+    <button class="subtab" data-view="facilities" role="tab" aria-selected="false" hidden>设施与任务</button>
+    <button class="subtab" data-view="insights" role="tab" aria-selected="false" hidden>深度洞察</button>
+  </nav>
+  <div class="rail-foot">STARLINK <span>·</span> ORBITAL INTELLIGENCE</div>
+</nav>
+<div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
+
+<!-- 移动端单条快捷栏：替代原先堆叠的两条底部导航 -->
+<nav class="mobile-nav" id="mobile-nav" aria-label="快捷导航">
+  <button class="mnav-btn" id="quick-orbit" aria-label="轨道菜单：地球、卫星列表与轨道详情" aria-haspopup="menu" aria-expanded="false" aria-controls="mobile-switch">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-24 12 12)"/></svg>
+    <span>轨道</span>
+  </button>
+  <button class="mnav-btn nav-open" id="mobile-nav-btn" aria-label="打开全站导航" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>导航</span>
+  </button>
+  <button class="mnav-btn" id="quick-chain" aria-label="查看数据链路">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.5 14.5 14.5 9.5"/><path d="M7 12 5 14a3.5 3.5 0 0 0 5 5l2-2"/><path d="M17 12l2-2a3.5 3.5 0 0 0-5-5l-2 2"/></svg>
+    <span>链路</span>
+  </button>
+</nav>
+
+<!-- ============ 统一内容区：所有视图共用同一区域 ============ -->
+<div id="content-shell" class="content-shell">
+
+<!-- ============ 视图一：实时轨道 ============ -->
+<main id="view-orbit" class="view active" role="tabpanel">
+
+  <section class="constellation-head">
+    <div class="head-top">
+      <div class="eyebrow">STARLINK <span class="dot-sep">·</span> 在轨</div>
+      <div class="live-pill" id="live-pill"><i></i><span id="live-text">数据同步中</span></div>
+    </div>
+    <div class="head-number-row">
+      <div class="big-number"><b id="head-count">—</b><span>颗</span></div>
+      <div class="head-links">
+        <button class="text-link" id="intro-entry">介绍影像 <i>›</i></button>
+        <button class="text-link" id="constellation-btn">星座数据 <i>›</i></button>
+      </div>
+    </div>
+    <div class="head-sub">
+      <span id="head-update">星表同步中 · 正在核对镜像</span>
+      <div class="head-tags">
+        <button class="mini-tag" id="tag-count" title="查看数据链路"><i class="pip cyan"></i><span id="tag-count-text">全量渲染</span></button>
+        <button class="mini-tag" id="tag-chain" title="查看数据链路"><i class="pip green"></i><span>链路</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="filter-strip" id="filter-strip">
+    <div class="f-group" id="filter-modes">
+      <button data-mode="shell" class="active">壳层</button>
+      <button data-mode="version">版本</button>
+      <button data-mode="launch">发射</button>
+      <button data-mode="activity">活动</button>
+    </div>
+    <div class="f-scroll"><div class="f-chips" id="shell-filters"></div></div>
+  </div>
+
+  <!-- 二级菜单：由底部底栏「轨道」按钮弹出 -->
+  <div class="msub-scrim" id="msub-scrim" aria-hidden="true"></div>
+  <div class="mobile-switch" id="mobile-switch" role="menu" aria-label="轨道视图二级菜单" aria-hidden="true">
+    <div class="msub-head"><span>实时轨道</span><em>选择查看方式</em></div>
+    <button class="active" type="button" data-panel="globe" role="menuitemradio" aria-checked="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.4 12h17.2"/></svg>
+      <span class="msub-txt"><b>地球</b><small>三维星座全景</small></span>
+      <i class="msub-dot" aria-hidden="true"></i>
+    </button>
+    <button type="button" data-panel="left" role="menuitemradio" aria-checked="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg>
+      <span class="msub-txt"><b>卫星列表</b><small>搜索与筛选全部目标</small></span>
+      <i class="msub-dot" aria-hidden="true"></i>
+    </button>
+    <button type="button" data-panel="right" role="menuitemradio" aria-checked="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>
+      <span class="msub-txt"><b>轨道详情</b><small>高度 · 速度 · 轨迹</small></span>
+      <i class="msub-dot" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="mobile-hud" id="mobile-hud">
+    <div><small>在轨目标</small><b id="mh-count">—</b></div>
+    <div><small>当前选中</small><b id="mh-name">—</b></div>
+    <div><small>轨道高度</small><b id="mh-alt">—</b></div>
+    <em>点击任意光点或轨道查看完整详情</em>
+  </div>
+
+  <!-- 左侧抽屉：全量卫星列表 -->
+  <aside class="drawer drawer-left" id="sat-panel" aria-hidden="true">
+    <div class="drawer-head">
+      <div><div class="eyebrow">CONSTELLATION OBJECTS</div><h3>星座数据 <span class="count-badge" id="sat-total">—</span></h3></div>
+      <button class="close-btn" id="panel-close-left" aria-label="关闭列表">×</button>
+    </div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="sat-search" type="search" placeholder="搜索名称 / NORAD 编号" autocomplete="off">
+    </div>
+    <div class="list-meta">
+      <span id="list-meta-text">正在载入全量轨道根数…</span>
+      <button id="locate-btn" title="滚动定位到当前选中的卫星">定位已选 <i>◎</i></button>
+    </div>
+    <div class="sat-list" id="sat-list"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div>
+    <div class="drawer-foot">源记录 <b id="drawer-total">—</b> · 全部目标均可点击 · 虚拟列表<br><span id="drawer-note">按倾角壳层筛选</span></div>
+  </aside>
+
+  <!-- 右侧抽屉：轨道详情 -->
+  <aside class="drawer drawer-right" id="detail-panel" aria-hidden="true">
+    <div class="drawer-head">
+      <div><div class="eyebrow">SELECTED OBJECT</div><h3>轨道详情</h3></div>
+      <button class="close-btn" id="panel-close-right" aria-label="关闭详情">×</button>
+    </div>
+    <div class="detail-empty" id="detail-empty">
+      <div class="empty-visual"><span></span><span></span><span></span></div>
+      <h4>选择一颗卫星</h4>
+      <p>点击三维地球上的任意光点，或从星座数据列表中选取目标，即可查看实时轨道数据与轨迹。</p>
+    </div>
+    <div class="detail-body" id="detail-body" hidden>
+      <div class="detail-head">
+        <div class="detail-title-row"><h2 id="d-name">—</h2><span class="obj-index" id="d-index">—</span></div>
+        <div class="id-row"><span id="d-norad">—</span><span class="tag" id="d-shell">—</span><span class="tag tag-soft" id="d-source">—</span></div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><label>轨道高度</label><div><b id="d-alt">—</b><small>km</small></div></div>
+        <div class="stat"><label>飞行速度</label><div><b id="d-vel">—</b><small>km/s</small></div></div>
+        <div class="stat"><label>轨道倾角</label><div><b id="d-inc">—</b><small>deg</small></div></div>
+        <div class="stat"><label>轨道周期</label><div><b id="d-period">—</b><small>min</small></div></div>
+      </div>
+
+      <div class="orbit-diagram">
+        <div class="diagram-head"><span>轨道剖面示意</span><span id="d-phase">—</span></div>
+        <svg id="orbit-svg" viewBox="0 0 260 108" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <circle cx="130" cy="54" r="26" fill="#151515" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+          <ellipse id="diagram-orbit" cx="130" cy="54" rx="112" ry="34" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle id="diagram-sat" cx="242" cy="54" r="4" fill="#fff"/>
+          <circle id="diagram-sat-glow" cx="242" cy="54" r="9" fill="rgba(255,255,255,.14)"/>
+          <text x="130" y="102" text-anchor="middle" class="diagram-label">EARTH · 6371 km</text>
+        </svg>
+      </div>
+
+      <div class="coord-grid">
+        <div><label>纬度</label><b id="d-lat">—</b></div>
+        <div><label>经度</label><b id="d-lon">—</b></div>
+        <div><label>偏心率</label><b id="d-ecc">—</b></div>
+        <div><label>历元龄期</label><b id="d-age">—</b></div>
+      </div>
+
+      <div class="toggle-row">
+        <label class="switch"><span>轨道轨迹</span><input type="checkbox" id="t-orbit" checked><i></i></label>
+        <label class="switch"><span>地面轨迹</span><input type="checkbox" id="t-track"><i></i></label>
+        <label class="switch"><span>高度增强</span><input type="checkbox" id="t-exag" checked><i></i></label>
+      </div>
+      <p class="panel-note">轨道位置由两体开普勒模型 + J2 长期摄动推算；高度增强模式将轨道高度放大 2.6 倍以便观察，不影响数值读数。</p>
+      <button class="wide-btn" id="detail-pass-btn">查看该目标过境预报 <i>→</i></button>
+    </div>
+  </aside>
+
+  <!-- 控制坞：把分散的图例、播放控制与快捷入口收拢为一个分区 -->
+  <div class="orbit-dock" id="orbit-dock">
+    <div class="dock-main">
+      <div class="timebar">
+        <button class="play-btn" id="play-btn" aria-label="暂停/播放">
+          <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="3.6" height="14" rx=".6"/><rect x="13.9" y="5" width="3.6" height="14" rx=".6"/></svg>
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+        <div class="time-info"><small>仿真时刻 · UTC</small><b id="sim-time">—</b></div>
+        <div class="speed-group" id="speed-group">
+          <button data-speed="1" class="active">1×</button>
+          <button data-speed="10">10×</button>
+          <button data-speed="60">60×</button>
+          <button data-speed="300">300×</button>
+        </div>
+        <button class="outline-btn" id="now-btn">回到现在</button>
+        <label class="switch switch-compact autorot"><span>自动旋转</span><input type="checkbox" id="t-autorot" checked><i></i></label>
+      </div>
+      <div class="legend" id="legend">
+        <div class="legend-title">轨道壳层</div>
+        <div class="legend-item"><i style="background:#67e8f9"></i>53° 主壳层</div>
+        <div class="legend-item"><i style="background:#a78bfa"></i>43° 中纬</div>
+        <div class="legend-item"><i style="background:#ffb27a"></i>70° 高纬</div>
+        <div class="legend-item"><i style="background:#8ef0b6"></i>97° 极轨</div>
+      </div>
+    </div>
+    <div class="orbit-foot">
+      <p class="orbit-hint">轻触光点或轨道线查看 · 拖动旋转 · 双指缩放<br><span>全部 <b id="hint-count">—</b> 个目标均可点击</span></p>
+      <button class="outline-btn pass-entry" id="pass-entry">凌晨过境 <b id="pass-entry-time">—</b> <i>›</i></button>
+    </div>
+  </div>
+
+  <div class="sat-label" id="sat-label" hidden><span class="sat-label-dot"></span><b id="sat-label-name">—</b></div>
+  <div class="hover-label" id="hover-label" hidden>
+    <b id="hover-name">—</b><small id="hover-meta">—</small><em>点击查看轨道详情</em>
+  </div>
+  <div class="ripple-layer" id="ripple-layer" aria-hidden="true"></div>
+</main>
+
+<!-- ============ 视图：介绍影像 ============ -->
+<section id="view-intro" class="view" role="tabpanel">
+  <div class="intro-scroll" id="intro-scroll">
+    <div class="intro-inner">
+      <header class="intro-head">
+        <div class="eyebrow">MISSION FILM <span class="dot-sep">·</span> 介绍影像</div>
+        <h1>发射的终点，是回到起点</h1>
+        <p>从猎鹰 9 号的海上着陆，到星舰被机械臂稳稳接住。用一段完整影像，重新理解“发射”之后发生的事。</p>
+      </header>
+
+      <div class="intro-player">
+        <video id="intro-film" src="assets/intro-film.mp4" poster="assets/intro-poster.jpg"
+               controls preload="metadata" playsinline aria-label="火箭回收介绍视频"></video>
+      </div>
+
+      <div class="intro-chapters">
+        <div><span>01</span><b>上升</b><p>猎鹰 9 号离开地面，进入稠密大气之外。</p></div>
+        <div><span>02</span><b>返回</b><p>一级助推器点火减速，落回海上平台。</p></div>
+        <div><span>03</span><b>捕获</b><p>星舰超重助推器被发射塔机械臂接住。</p></div>
+      </div>
+
+      <div class="intro-foot">
+        <button class="outline-btn" data-intro-back>返回实时轨道 <i>→</i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：星座架构 ============ -->
+<section id="view-architecture" class="view" role="tabpanel">
+  <div class="arch-scroll" id="architecture-scroll">
+    <div class="arch-inner">
+      <header class="arch-head">
+        <div class="eyebrow">CONSTELLATION ARCHITECTURE <span class="dot-sep">·</span> 星座架构剖面</div>
+        <h1>把 10,000+ 颗卫星拆成可读的轨道层</h1>
+        <p>同一个轨道高度上并不只有一种倾角。这里用当前星表快照统计星链的主力壳层、高度带与倾角构成，点击任意分布条即可回到三维地球并应用同一筛选。</p>
+      </header>
+      <div class="arch-kpis" id="arch-kpis"></div>
+      <div class="arch-grid">
+        <section class="arch-panel arch-panel-wide">
+          <div class="arch-panel-head"><span>ORBIT SHELL MAP</span><b>壳层剖面示意</b></div>
+          <div class="arch-map" id="arch-map"></div>
+        </section>
+        <section class="arch-panel">
+          <div class="arch-panel-head"><span>INCLINATION</span><b>倾角壳层分布</b></div>
+          <div class="arch-bars" id="arch-shells"></div>
+        </section>
+        <section class="arch-panel">
+          <div class="arch-panel-head"><span>ALTITUDE</span><b>平均轨道高度分布</b></div>
+          <div class="arch-bars" id="arch-altitude"></div>
+        </section>
+      </div>
+
+      <section class="arch-panel arch-matrix-panel">
+        <div class="arch-panel-head"><span>LAYER MATRIX</span><b>壳层 × 高度交叉矩阵</b><em>点击单元格筛选</em></div>
+        <div class="arch-matrix-scroll">
+          <div class="arch-matrix" id="arch-matrix"></div>
+        </div>
+        <div class="arch-matrix-legend"><span>低密度</span><i data-lv="1"></i><i data-lv="2"></i><i data-lv="3"></i><i data-lv="4"></i><span>高密度</span></div>
+      </section>
+
+      <p class="arch-note" id="arch-note"></p>
+      <div class="disclaimer arch-disclaimer">
+        <div class="eyebrow">DATA NOTICE</div>
+        <p>统计基于随站点发布的同源 TLE / SupGP 快照，按倾角区间划分壳层、按半长轴换算平均轨道高度。瞬时高度会随轨道相位与摄动变化，分布条与矩阵中的数值为星表快照口径，不代表实时位置；点击任意分布条、剖面环带或矩阵单元格，会回到三维地球并应用对应筛选。本页为可视化演示用途，非 SpaceX 官方数据接口。</p>
+      </div>
+      <div class="arch-actions">
+        <button class="outline-btn" data-arch-back>返回轨道视图 <i>→</i></button>
+        <button class="outline-btn" data-arch-goto="versions">查看卫星版本 <i>→</i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图二：过境预报 ============ -->
+<section id="view-pass" class="view" role="tabpanel">
+  <div class="pass-scroll">
+    <div class="pass-inner">
+
+      <div class="pass-head">
+        <div class="head-top">
+          <div class="eyebrow">P A S S &nbsp; F O R E C A S T</div>
+          <div class="live-pill" id="live-pill-pass"><i></i><span>LIVE</span></div>
+        </div>
+        <div class="eyebrow sub">STARLINK <span class="dot-sep">·</span> 未来 24 小时</div>
+        <div class="pass-count"><b id="pass-count">—</b><span>次肉眼可见过境</span></div>
+        <div class="obs-row">
+          <span id="obs-coord">OBS 31.39°N 120.75°E</span>
+          <button class="outline-btn small" id="relocate-btn">重新定位</button>
+        </div>
+        <div class="sub-note" id="catalog-update">星表同步中</div>
+      </div>
+
+      <div class="pass-layout">
+        <!-- 左栏：过境轨迹主视图 -->
+        <div class="pass-main">
+          <div class="pass-card">
+            <div class="pass-card-top">
+              <span class="pass-kind" id="pass-kind"><i></i>低轨</span>
+              <span class="pass-when" id="pass-when">凌晨 · --:--:--</span>
+              <span class="pass-train" id="pass-train">列车 ×1</span>
+            </div>
+            <div class="countdown-row"><span>T −</span><b id="countdown">--:--:--</b></div>
+            <div class="sky-wrap" id="sky-wrap"></div>
+            <div class="profile-wrap" id="profile-wrap"></div>
+            <div class="pass-table" id="pass-table"></div>
+            <div class="pass-note" id="pass-note"></div>
+          </div>
+        </div>
+
+        <!-- 右栏：当前卫星详情 + 过境列表 -->
+        <div class="pass-side">
+          <div class="pass-detail" id="pass-detail"></div>
+          <div class="pass-section-head"><span>未来 24 小时 · 过境列表</span><span id="pass-progress">计算中…</span></div>
+          <div class="pass-list" id="pass-list"></div>
+          <div class="pass-actions">
+            <button class="solid-btn" id="pass-locate-btn">在地球中定位 <i>↗</i></button>
+            <button class="outline-btn" id="pass-map-btn">观测地图 <i>↗</i></button>
+          </div>
+        </div>
+      </div>
+      <p class="pass-disclaimer">过境时刻由同源 TLE 根数经两体 + J2 模型推算，筛选条件为仰角 ≥ 10°、太阳高度 ≤ −6° 且卫星处于阳光照射区；星等为按距离与相位的估算值。计算为可视化演示用途，观测请以专业星历为准。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图三：项目进展 ============ -->
+<section id="view-progress" class="view" role="tabpanel">
+  <div class="progress-scroll" id="progress-scroll">
+    <div class="progress-inner">
+      <div class="progress-head">
+        <div class="eyebrow">SPACEX PROGRAM <span class="dot-sep">·</span> 数据截至 2026.11.15</div>
+        <h1>星舰计划进展</h1>
+        <p>从首次综合飞行测试，到首次飞船塔架捕获 —— 15 次试飞的完整脉络。点击任意一次发射查看飞行路径、关键阶段与任务结果。</p>
+      </div>
+
+      <div class="kpi-row" id="kpi-row"></div>
+      <div class="feature-card" id="feature-card"></div>
+
+      <div class="section-head">
+        <h2>飞行与项目时间线</h2>
+        <div class="chips" id="flight-filters">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="success">圆满成功</button>
+          <button class="chip" data-filter="partial">部分达成</button>
+          <button class="chip" data-filter="failure">失利</button>
+          <button class="chip" data-filter="milestone">项目里程碑</button>
+        </div>
+      </div>
+      <div class="timeline" id="timeline"></div>
+
+      <div class="disclaimer">
+        <div class="eyebrow">DATA NOTICE</div>
+        <p>轨道根数首选 CelesTrak SupGP 接口（sup-gp.php?FILE=starlink&FORMAT=JSON，每 2 小时更新，CORS 开放），以 Satvisor / CelesTrak 静态镜像（GitHub Actions 每 2 小时同步，经 jsDelivr 与 GitHub Raw 分发）兜底，并随站点附带同源全量快照作为基线；界面显示的目标数量即源数据实际记录数，全部目标均渲染且可点击查看轨道与详情。轨道位置采用两体开普勒 + J2 长期摄动模型推算，适用于可视化演示，不用于精密定轨或工程用途。飞行与项目动态为公开资料整理的静态快照，非官方实时接口。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图四：猎鹰发射记录 ============ -->
+<section id="view-launches" class="view" role="tabpanel">
+  <div class="launch-scroll" id="launch-scroll">
+    <div class="launch-inner">
+      <header class="launch-head">
+        <div class="eyebrow">FLIGHT LOG <span class="dot-sep">·</span> SPACEX 官方任务档案</div>
+        <h1>猎鹰发射记录</h1>
+        <p>猎鹰 9 号与猎鹰重型自 2010 年以来的每一次发射。任务信息与图片均取自 SpaceX 官网任务档案，点击任意条目查看完整任务详情。</p>
+      </header>
+
+      <div class="launch-kpis" id="launch-kpis"></div>
+
+      <div class="launch-controls">
+        <label class="launch-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="launch-search" type="search" placeholder="搜索任务名称 / 载荷 / 编号" autocomplete="off">
+        </label>
+        <div class="launch-filter-row">
+          <span class="launch-filter-label">运载火箭</span>
+          <div class="chips" id="launch-vehicle">
+            <button class="chip active" data-v="all">全部</button>
+            <button class="chip" data-v="F9">猎鹰 9 号</button>
+            <button class="chip" data-v="FH">猎鹰重型</button>
+          </div>
+        </div>
+        <div class="launch-filter-row">
+          <span class="launch-filter-label">任务类型</span>
+          <div class="chips" id="launch-type"></div>
+        </div>
+        <div class="launch-filter-row">
+          <span class="launch-filter-label">发射年份</span>
+          <div class="chips" id="launch-year"></div>
+        </div>
+      </div>
+
+      <div class="launch-list-head">
+        <span id="launch-match">—</span>
+        <button id="launch-reset" hidden>清除筛选 ×</button>
+      </div>
+
+      <div class="launch-grid" id="launch-grid"></div>
+      <div class="launch-sentinel" id="launch-sentinel"></div>
+
+      <div class="disclaimer">
+        <div class="eyebrow">DATA &amp; IMAGE NOTICE</div>
+        <p>任务名称、日期、发射场、回收方式与任务描述来自 SpaceX 官网任务档案（2026-11-15 快照，经公开镜像取得）；任务图片为 SpaceX 官方任务图库的原始照片。有官方任务图的条目使用对应任务的照片；早期任务没有单独图库时，使用同型号火箭与同类任务的官方照片，并在详情中标注图片口径。本页面为个人作品展示，非 SpaceX 官方站点。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：任务实验室 ============ -->
+<section id="view-lab" class="view" role="tabpanel">
+  <div class="lab-scroll" id="lab-scroll">
+    <div class="lab-inner">
+      <header class="lab-head">
+        <div class="eyebrow">SPACEX MISSION LAB <span class="dot-sep">·</span> 任务实验室</div>
+        <h1>从发射档案里读出 SpaceX 的工程节奏</h1>
+        <p>复用现有 717 条猎鹰任务与 15 次星舰综合飞行测试档案：查看一级回收的长期趋势、对比任意两次星舰飞行。</p>
+      </header>
+
+      <nav class="lab-tabs" id="lab-tabs" role="tablist" aria-label="任务实验室模块">
+        <button class="lab-tab active" data-tab="reuse" role="tab" aria-selected="true">回收复用</button>
+        <button class="lab-tab" data-tab="compare" role="tab" aria-selected="false">星舰对比</button>
+      </nav>
+
+      <section class="lab-panel active" id="lab-reuse" role="tabpanel">
+        <div class="lab-kpis" id="lab-reuse-kpis"></div>
+        <div class="lab-grid">
+          <div class="lab-panel-card">
+            <div class="lab-panel-head"><span>RECOVERY BY YEAR</span><b>逐年一级回收率</b><em id="lab-reuse-exp"></em></div>
+            <div class="lab-bars" id="lab-reuse-years"></div>
+          </div>
+          <div class="lab-panel-card">
+            <div class="lab-panel-head"><span>MISSION MIX</span><b>任务类型构成</b></div>
+            <div class="lab-bars" id="lab-reuse-types"></div>
+          </div>
+          <div class="lab-panel-card">
+            <div class="lab-panel-head"><span>LAUNCH SITES</span><b>发射场使用分布</b></div>
+            <div class="lab-bars" id="lab-reuse-sites"></div>
+          </div>
+        </div>
+        <p class="lab-note" id="lab-reuse-note"></p>
+      </section>
+
+      <section class="lab-panel" id="lab-compare" role="tabpanel">
+        <div class="lab-compare-bar">
+          <label>飞行 A <select id="lab-flight-a" class="lab-select" aria-label="选择对比飞行 A"></select></label>
+          <button class="outline-btn" id="lab-swap">交换 A / B</button>
+          <label>飞行 B <select id="lab-flight-b" class="lab-select" aria-label="选择对比飞行 B"></select></label>
+        </div>
+        <div class="lab-flight-grid" id="lab-compare-cards"></div>
+        <div class="lab-metrics" id="lab-compare-metrics"></div>
+        <p class="lab-note" id="lab-compare-note"></p>
+      </section>
+
+      <div class="disclaimer lab-disclaimer">
+        <div class="eyebrow">DATA NOTICE</div>
+        <p>统计基于本地任务档案快照：回收判定来自「一级回收」字段，星舰参数来自 15 次综合飞行测试档案。本页为个人作品展示，非 SpaceX 官方站点。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：官方影像馆（独立栏目） ============ -->
+<section id="view-reel" class="view" role="tabpanel">
+  <div class="lab-scroll" id="reel-scroll">
+    <div class="lab-inner">
+      <header class="lab-head">
+        <div class="eyebrow">IMMERSIVE REEL <span class="dot-sep">·</span> 官方影像馆</div>
+        <h1>精选任务影像</h1>
+        <p>从猎鹰发射档案中选取带官方影像的精选任务，以环形展廊方式浏览；点击卡片可打开国内可访问的影像入口。</p>
+      </header>
+
+      <div class="lab-reel-bar">
+        <div class="lab-reel-filters chips" id="lab-reel-filters"></div>
+        <button class="outline-btn" id="lab-shuffle">随机放映 <i>↗</i></button>
+      </div>
+      <div class="lab-reel-count" id="lab-reel-count"></div>
+      <div class="lab-reel-grid" id="lab-reel-grid"></div>
+
+      <div class="disclaimer lab-disclaimer">
+        <div class="eyebrow">VIDEO NOTICE</div>
+        <p>影像使用哔哩哔哩站内可访问的固定视频源，覆盖星链组网、星舰一二级回收、猎鹰重型双助推器回收与猎鹰9一级回收；在弹窗内可切换，本站不托管视频内容。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：发射节奏 ============ -->
+<section id="view-cadence" class="view" role="tabpanel">
+  <div class="lab-scroll" id="cadence-scroll">
+    <div class="lab-inner" id="cadence">
+      <header class="lab-head">
+        <div class="eyebrow">LAUNCH CADENCE <span class="dot-sep">·</span> 发射节奏</div>
+        <h1>把 717 次发射还原成时间</h1>
+        <p>从逐日热力图到年度曲线，再到相邻任务的周转速度——用时间维度重新阅读 SpaceX 的猎鹰发射档案。</p>
+      </header>
+
+      <nav class="ins-tabs" role="tablist" aria-label="发射节奏模块">
+        <button class="ins-tab active" data-tab="calendar" role="tab" aria-selected="true">发射日历</button>
+        <button class="ins-tab" data-tab="yearly" role="tab" aria-selected="false">年度节奏</button>
+        <button class="ins-tab" data-tab="turn" role="tab" aria-selected="false">周转速度榜</button>
+      </nav>
+
+      <section class="ins-panel active" id="cadence-calendar" role="tabpanel">
+        <div class="lab-kpis" id="cal-kpis"></div>
+        <div class="lab-panel-card cal-card">
+          <div class="lab-panel-head"><span>LAUNCH CALENDAR</span><b>逐日发射热力图</b><em id="cal-year-label"></em></div>
+          <div class="cal-years chips" id="cal-year-chips"></div>
+          <div class="cal-scroll" id="cal-scroll">
+            <div class="cal-months" id="cal-months"></div>
+            <div class="cal-grid" id="cal-grid" aria-label="逐日发射热力图"></div>
+          </div>
+          <div class="cal-legend"><span>少</span><i class="cal-cell lv0"></i><i class="cal-cell lv2"></i><i class="cal-cell lv3"></i><i class="cal-cell lv4"></i><span>多</span></div>
+          <div class="cal-swipe-hint">← 左右滑动查看全年 →</div>
+        </div>
+        <p class="lab-note" id="cal-note"></p>
+      </section>
+
+      <section class="ins-panel" id="cadence-yearly" role="tabpanel">
+        <div class="lab-kpis" id="year-kpis"></div>
+        <div class="lab-grid">
+          <div class="lab-panel-card">
+            <div class="lab-panel-head"><span>ANNUAL CADENCE</span><b>逐年发射次数</b><em>点击跳转筛选</em></div>
+            <div class="lab-bars" id="year-bars"></div>
+          </div>
+          <div class="lab-panel-card">
+            <div class="lab-panel-head"><span>SEASONALITY</span><b>全周期月度分布</b><em>按月份聚合</em></div>
+            <div class="year-months" id="year-months"></div>
+          </div>
+        </div>
+        <p class="lab-note" id="year-note"></p>
+      </section>
+
+      <section class="ins-panel" id="cadence-turn" role="tabpanel">
+        <div class="lab-kpis" id="turn-kpis"></div>
+        <div class="lab-grid two">
+          <div class="lab-panel-card">
+            <div class="lab-panel-head"><span>GLOBAL TURNAROUND</span><b>全星座最短周转 TOP 10</b></div>
+            <div class="tr-list" id="turn-global"></div>
+          </div>
+          <div class="lab-panel-card">
+            <div class="lab-panel-head"><span>SAME-PAD RECORD</span><b>各工位同场最快纪录</b></div>
+            <div class="tr-list" id="turn-site"></div>
+          </div>
+        </div>
+        <p class="lab-note" id="turn-note"></p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：设施与任务 ============ -->
+<section id="view-facilities" class="view" role="tabpanel">
+  <div class="lab-scroll" id="facilities-scroll">
+    <div class="lab-inner" id="facilities">
+      <header class="lab-head">
+        <div class="eyebrow">LAUNCH FACILITIES <span class="dot-sep">·</span> 设施与任务</div>
+        <h1>工位、任务谱系与猎鹰重型</h1>
+        <p>四座发射工位的使用强度、八类任务的完整谱系，以及猎鹰重型全部任务的独立档案。</p>
+      </header>
+
+      <nav class="ins-tabs" role="tablist" aria-label="设施与任务模块">
+        <button class="ins-tab active" data-tab="sites" role="tab" aria-selected="true">发射场档案</button>
+        <button class="ins-tab" data-tab="types" role="tab" aria-selected="false">任务类型百科</button>
+        <button class="ins-tab" data-tab="heavy" role="tab" aria-selected="false">猎鹰重型全档案</button>
+      </nav>
+
+      <section class="ins-panel active" id="facilities-sites" role="tabpanel">
+        <div class="lab-kpis" id="site-kpis"></div>
+        <div class="site-grid" id="site-grid"></div>
+        <p class="lab-note" id="site-note"></p>
+      </section>
+
+      <section class="ins-panel" id="facilities-types" role="tabpanel">
+        <div class="lab-kpis" id="type-kpis"></div>
+        <div class="type-grid" id="type-grid"></div>
+        <p class="lab-note" id="type-note"></p>
+      </section>
+
+      <section class="ins-panel" id="facilities-heavy" role="tabpanel">
+        <div class="lab-kpis" id="fh-kpis"></div>
+        <div class="fh-grid" id="fh-grid"></div>
+        <p class="lab-note" id="fh-note"></p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：深度洞察 ============ -->
+<section id="view-insights" class="view" role="tabpanel">
+  <div class="lab-scroll" id="insights-scroll">
+    <div class="lab-inner" id="insights">
+      <header class="lab-head">
+        <div class="eyebrow">DEEP INSIGHTS <span class="dot-sep">·</span> 深度洞察</div>
+        <h1>从数据里看见工程的演进</h1>
+        <p>星舰代际与结局统计、在轨卫星的轨道要素质量，以及任意两次猎鹰任务的并排对比。</p>
+      </header>
+
+      <nav class="ins-tabs" role="tablist" aria-label="深度洞察模块">
+        <button class="ins-tab active" data-tab="generation" role="tab" aria-selected="true">星舰代际演进</button>
+        <button class="ins-tab" data-tab="fate" role="tab" aria-selected="false">星舰结局追踪</button>
+        <button class="ins-tab" data-tab="elements" role="tab" aria-selected="false">轨道要素透析</button>
+        <button class="ins-tab" data-tab="compare" role="tab" aria-selected="false">猎鹰任务对比</button>
+      </nav>
+
+      <section class="ins-panel active" id="insights-generation" role="tabpanel">
+        <div class="lab-kpis" id="gen-kpis"></div>
+        <div class="gen-grid" id="gen-grid"></div>
+        <p class="lab-note" id="gen-note"></p>
+      </section>
+
+      <section class="ins-panel" id="insights-fate" role="tabpanel">
+        <div class="lab-kpis" id="fate-kpis"></div>
+        <div class="lab-grid two">
+          <div class="lab-panel-card">
+            <div class="lab-panel-head"><span>OUTCOME MATRIX</span><b>助推器 × 飞船结局</b></div>
+            <div class="fate-matrix" id="fate-matrix"></div>
+          </div>
+          <div class="lab-panel-card">
+            <div class="lab-panel-head"><span>OUTCOME BREAKDOWN</span><b>结局分布</b></div>
+            <div class="fate-bars"><span class="fate-sub">助推器</span><div id="fate-booster"></div><span class="fate-sub">飞船</span><div id="fate-ship"></div></div>
+          </div>
+        </div>
+        <div class="fate-detail" id="fate-detail"></div>
+        <p class="lab-note" id="fate-note"></p>
+      </section>
+
+      <section class="ins-panel" id="insights-elements" role="tabpanel">
+        <div class="lab-kpis" id="element-kpis"></div>
+        <div class="lab-grid two">
+          <div class="lab-panel-card">
+            <div class="lab-panel-head"><span>ECCENTRICITY</span><b>偏心率分布</b></div>
+            <div class="lab-bars" id="element-ecc"></div>
+          </div>
+          <div class="lab-panel-card">
+            <div class="lab-panel-head"><span>PERIOD</span><b>轨道周期分布</b></div>
+            <div class="lab-bars" id="element-period"></div>
+          </div>
+          <div class="lab-panel-card">
+            <div class="lab-panel-head"><span>ATMOSPHERIC DRAG</span><b>BSTAR 阻力系数</b></div>
+            <div class="lab-bars" id="element-drag"></div>
+          </div>
+          <div class="lab-panel-card">
+            <div class="lab-panel-head"><span>EPOCH FRESHNESS</span><b>历元新鲜度</b></div>
+            <div class="lab-bars" id="element-epoch"></div>
+          </div>
+        </div>
+        <div class="fate-detail" id="element-samples"></div>
+        <p class="lab-note" id="element-note"></p>
+      </section>
+
+      <section class="ins-panel" id="insights-compare" role="tabpanel">
+        <div class="lab-compare-bar">
+          <label>任务 A <select id="ins-flight-a" class="lab-select" aria-label="选择对比任务 A"></select></label>
+          <button class="outline-btn" id="ins-swap">交换 A / B</button>
+          <label>任务 B <select id="ins-flight-b" class="lab-select" aria-label="选择对比任务 B"></select></label>
+        </div>
+        <div class="lab-kpis" id="compare-kpis"></div>
+        <div class="mc-grid" id="compare-cards"></div>
+        <p class="lab-note" id="compare-note"></p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图五：关于我 ============ -->
+<section id="view-about" class="view" role="tabpanel">
+  <div class="about-scroll" id="about-scroll">
+    <div class="about-inner">
+
+      <header class="about-hero">
+        <div class="about-hero-grid">
+          <div class="about-id">
+            <div class="eyebrow">ABOUT <span class="dot-sep">·</span> 关于我</div>
+            <h1 class="about-name">MERVYN</h1>
+            <div class="about-role">轨道数据可视化工程师 <span class="sp-sep">·</span> 实时系统设计 <span class="sp-sep">·</span> Shanghai</div>
+            <div class="about-tags">
+              <span class="tag">ORBITAL MECHANICS</span>
+              <span class="tag tag-soft">REAL-TIME DATA</span>
+              <span class="tag tag-soft">WEBGL</span>
+            </div>
+          </div>
+          <div class="about-avatar" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <circle class="av-ring" cx="100" cy="100" r="74" />
+              <ellipse class="av-ring av-ring-2" cx="100" cy="100" rx="74" ry="27" />
+              <g class="av-spin">
+                <ellipse class="av-ring av-ring-3" cx="100" cy="100" rx="74" ry="27" transform="rotate(58 100 100)" />
+                <circle class="av-dot" cx="174" cy="100" r="3.5" />
+              </g>
+              <circle class="av-core" cx="100" cy="100" r="26" />
+              <text class="av-mono" x="100" y="108" text-anchor="middle">M</text>
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <div class="about-facts">
+        <div class="about-fact"><b id="about-render-count">—</b><span>轨道根数全部渲染</span></div>
+        <div class="about-fact"><b>15</b><span>次星舰综合试飞</span></div>
+        <div class="about-fact"><b>4</b><span>倾角壳层可视化</span></div>
+        <div class="about-fact"><b>3</b><span>条数据同步链路</span></div>
+      </div>
+
+      <!-- ============ 星座统计口径核对 ============ -->
+      <section class="about-block audit-block">
+        <div class="about-block-head"><span class="eyebrow">CONSTELLATION AUDIT <i>·</i> 星座统计核对</span><span class="about-rule"></span></div>
+        <p class="audit-intro">星链的"发射任务次数"与"发射卫星颗数"是两套完全不同的口径。以下数值以 KeepTrack / Jonathan McDowell（GCAT，基于美国太空部队公开编目）为准，采集于 2026-12-20、数据截至 2026-12-14，并附其他来源交叉验证。</p>
+
+        <div class="audit-hero">
+          <div class="audit-hero-item">
+            <span class="audit-k">累计发射卫星</span>
+            <div class="audit-num"><b>13,122</b><i>颗</i></div>
+            <span class="audit-sub">KeepTrack / GCAT · 截至 2026-12-14</span>
+          </div>
+          <div class="audit-hero-item">
+            <span class="audit-k">在轨 / 活跃工作</span>
+            <div class="audit-num dual"><b>11,153</b><span class="audit-sep">在轨</span><b>11,138</b><span class="audit-sep">工作</span></div>
+            <span class="audit-sub">同一快照：在轨 11,153 · 其中工作 11,138</span>
+          </div>
+          <div class="audit-hero-item">
+            <span class="audit-k">已再入 / 离轨</span>
+            <div class="audit-num"><b>1,969</b><i>颗</i></div>
+            <span class="audit-sub">累计发射 − 在轨 · KeepTrack / GCAT 口径</span>
+          </div>
+        </div>
+
+        <div class="audit-def">
+          <div class="audit-def-col">
+            <span class="audit-def-tag">口径 A · 发射任务次数</span>
+            <b>约 428 批</b>
+            <p>Starlink 专属部署批次（截至 2026-11-13，Star Walk 计）；猎鹰 9 号累计 700 次发射（2026-10-31 里程碑）。本站"发射记录"页 717 条 = 猎鹰 9 号 + 猎鹰重型全部任务（含非星链载荷），属此口径。</p>
+          </div>
+          <div class="audit-def-col">
+            <span class="audit-def-tag">口径 B · 发射卫星颗数</span>
+            <b>13,122 颗</b>
+            <p>累计送入轨道的星链卫星个体总数，含已离轨者。与任务次数不可互换：单次任务可部署 26–60 颗不等。上方三项权威数值取自 KeepTrack / GCAT 同日快照（2026-12-14），口径内部自洽；本站首页轨道图数字为 TLE 镜像可渲染目标数，口径不同，详见下方差异说明。</p>
+          </div>
+        </div>
+
+        <div class="audit-table-wrap">
+          <table class="audit-table">
+            <thead><tr><th>来源</th><th>累计发射</th><th>活跃在轨</th><th>离轨 / 失效</th><th>更新时间与口径</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>航天数据局</b><span>微博 · 国内头部观测账号</span></td>
+                <td>13,076</td><td>11,464</td><td>≈1,612<span class="audit-dim">（差值）</span></td>
+                <td>日更，每次发射后滚动更新；剔除离轨、解体卫星，口径与国际航天圈对齐</td>
+              </tr>
+              <tr>
+                <td><b>Orbital Radar</b><span>开放 API · LEO 编目</span></td>
+                <td>13,024</td>
+                <td>9,814 <span class="audit-dim">纯运营</span><br>+1,184 <span class="audit-dim">升轨中</span></td>
+                <td>2,026<span class="audit-dim">（190 离轨中 + 1,836 已衰变）</span></td>
+                <td>每日多次（近小时级）摄取官方源，实时位置逐秒传播；"活跃"仅计稳定工作壳层</td>
+              </tr>
+              <tr>
+                <td><b>SpaceX 官方</b><span>状态页 / STC APIs</span></td>
+                <td>—<span class="audit-dim">不发布</span></td>
+                <td>&gt;11,000<span class="audit-dim">（量级）</span></td>
+                <td>—<span class="audit-dim">不发布</span></td>
+                <td>星历每小时更新，交会结果 &lt;1 分钟；仅给在轨量级 + 实时星历 + CDM</td>
+              </tr>
+              <tr class="audit-rec">
+                <td><b>KeepTrack / GCAT</b><span>首选基准 · 美国太空部队编目 + McDowell GCAT</span></td>
+                <td>13,122</td><td>11,138 <span class="audit-dim">工作</span><br>11,153 <span class="audit-dim">在轨</span></td>
+                <td>1,969<span class="audit-dim">（已再入）</span></td>
+                <td>采集于 2026-12-20，数据截至 2026-12-14 21:11 UTC；口径内部自洽（13,122 − 11,153 = 1,969）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="audit-grid">
+          <div class="audit-note">
+            <span class="eyebrow">PRIORITY <i>·</i> 来源优先级</span>
+            <ol>
+              <li><b>KeepTrack / GCAT</b> —— 本站首选基准；基于美国太空部队公开编目 + Jonathan McDowell 的 GCAT，口径透明、可逐星核验，累计 / 在轨 / 工作 / 再入四项同日自洽。</li>
+              <li><b>SpaceX 官方</b> —— 运营方一手，在轨量级与实时星历权威；但<strong>不发布</strong>累计发射 / 离轨统计，且其"在轨"含已批准离轨的约 400 颗，口径偏宽。</li>
+              <li><b>航天数据局</b> —— 日更、中文圈快速参考；为二手汇总，数值略低于编目口径。</li>
+              <li><b>Orbital Radar</b> —— 开放 API、小时级刷新，适合实时在轨；"纯运营"为狭义口径。</li>
+            </ol>
+          </div>
+          <div class="audit-note">
+            <span class="eyebrow">RECONCILE <i>·</i> 差异说明与结论</span>
+            <ul>
+              <li><b>累计发射 13,024–13,182：</b>GCAT 明细含 60 颗 V3 模拟星（SG3D，未入工作轨道），KeepTrack 统计口径为 <b>13,122</b>，以此为准；两者差额 60 可逐项解释，非数据矛盾。</li>
+              <li><b>在轨 9,814–11,153：</b>核心是"升轨中是否计入"与"失效待离是否剔除"；Orbital Radar 9,814 仅计稳定工作壳层，KeepTrack 11,153 含在轨但非工作目标，其中 11,138 为正常工作中。</li>
+              <li><b>首页数字为何偏低：</b>首页轨道图显示的是 <b>TLE 镜像中可渲染、可点击的目标数</b>（实时同步，约 1.05 万），不含编目中已离轨待衰变或无 TLE 的目标；本节数字为<b>权威编目口径</b>（11,153），二者统计对象不同，不应直接相等。</li>
+              <li><b>结论：</b>本站统计以 KeepTrack / GCAT（截至 2026-12-14）为展示基准：<b>累计发射 13,122 / 在轨 11,153 / 工作 11,138 / 已再入 1,969</b>，四项同源自洽。其余来源仅作交叉参考。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="audit-access">
+          <span class="eyebrow">ACCESS <i>·</i> 合规调用条件</span>
+          <p>Starlink Space Traffic Coordination API（space-safety.starlink.com/api/v1）对<strong>参与的卫星运营商免费</strong>：邮件 onboarding（space-safety-onboarding@spacex.com）后以 mTLS 客户端证书鉴权，提供交会数据消息（CDM）、目标、事件、运营商与轨迹五类资源；Web 界面同样免费，OpenAPI 规范不公开下载。个人与媒体不属于其服务对象，故累计 / 离轨统计仍须依赖编目与公开汇总。</p>
+        </div>
+      </section>
+
+      <section class="about-block">
+        <div class="about-block-head"><span class="eyebrow">PROFILE <i>·</i> 简介</span><span class="about-rule"></span></div>
+        <div class="about-profile">
+          <div class="about-prose">
+            <p class="about-lead">我是 Mervyn，一名专注于航天数据可视化的独立开发者。我把 NORAD / CelesTrak 公开的轨道根数，翻译成可以被眼睛直接读懂的轨道画面。</p>
+            <p>这个站点是我日常工作的一个切片：一条从同源全量快照到 CDN 镜像同步的数据管道，一套两体开普勒叠加 J2 长期摄动的轨道传播模型，以及在浏览器里实时跑起来的一万点三维星座。</p>
+            <p>我相信好的可视化不是把数据"画出来"，而是让人在几秒之内建立直觉 —— 一颗卫星究竟有多快，一圈轨道到底有多高，凌晨三点的那次过境你能不能真的看见。</p>
+          </div>
+          <aside class="about-meta">
+            <div><label>坐标</label><b>31.23°N 121.47°E</b></div>
+            <div><label>时区</label><b>UTC+08:00</b></div>
+            <div><label>语言</label><b>中文 / English</b></div>
+            <div><label>角色</label><b>独立开发者</b></div>
+            <div><label>状态</label><b class="ok">开放项目合作</b></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="about-block">
+        <div class="about-block-head"><span class="eyebrow">CAPABILITIES <i>·</i> 能力矩阵</span><span class="about-rule"></span></div>
+        <div class="about-skills" id="about-skills"></div>
+      </section>
+
+      <section class="about-block">
+        <div class="about-block-head"><span class="eyebrow">SELECTED WORK <i>·</i> 精选项目</span><span class="about-rule"></span></div>
+        <div class="about-works" id="about-works"></div>
+      </section>
+
+      <section class="about-block about-cols">
+        <div>
+          <div class="about-block-head"><span class="eyebrow">TOOLKIT <i>·</i> 工具箱</span><span class="about-rule"></span></div>
+          <div class="about-toolkit">
+            <span>Three.js</span><span>WebGL</span><span>JavaScript ES2015+</span><span>TypeScript</span>
+            <span>Python</span><span>NumPy / SciPy</span><span>SQL</span><span>Git / CI</span><span>Figma</span>
+          </div>
+        </div>
+        <div>
+          <div class="about-block-head"><span class="eyebrow">CONTACT <i>·</i> 联系</span><span class="about-rule"></span></div>
+          <div class="about-contact">
+            <div><label>MAIL</label><b>mervyn@starlink-tracker.dev</b></div>
+            <div><label>SITE</label><b>starlink-tracker.dev</b></div>
+            <div><label>STATUS</label><b class="ok">开放项目合作</b></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="about-actions">
+        <button class="outline-btn" id="about-data">查看数据链路 <i>→</i></button>
+      </div>
+
+      <div class="disclaimer">
+        <div class="eyebrow">CREDIT</div>
+        <p>本站由 Mervyn 设计与实现。轨道根数来自 CelesTrak / satvisor 公开镜像；星座统计经航天数据局微博（截至 2026-11-09）、Orbital Radar 开放 API、SpaceX 官方状态页与 Space Traffic Coordination APIs 交叉核对（口径与时点见上方核对表），KeepTrack / Space-Track 编目作辅助验证；Flight 15 相关资料来自公开报道整理。轨道位置为两体 + J2 模型的可视化推算。本页为作品展示用途，非 SpaceX 官方站点。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图六：卫星版本（玻璃质感） ============ -->
+<section id="view-versions" class="view" role="tabpanel">
+  <div class="ver-ambient" aria-hidden="true">
+    <div class="ver-orb a"></div><div class="ver-orb b"></div>
+    <div class="ver-orb c"></div><div class="ver-orb d"></div>
+    <div class="ver-mesh"></div><div class="ver-grain"></div>
+  </div>
+  <div class="versions-scroll" id="versions-scroll">
+    <div class="ver-shell">
+      <header class="ver-masthead">
+        <div>
+          <div class="ver-eyebrow">Starlink · Constellation Generations</div>
+          <h1>星链<span class="thin"> · </span>五代卫星</h1>
+          <p class="ver-lede">从奠定星座的第一代量产星，到星舰批量部署的 V3——按硬件代际梳理演进脉络，并给出可直接核对的版本分类表。选择任一代，查看它的定位、特点与典型场景。</p>
+        </div>
+        <div class="ver-span">EVOLUTION TIMELINE<b>2019 → NOW</b>FIVE GENERATIONS</div>
+      </header>
+
+      <nav class="ver-cards" id="ver-cards" aria-label="星链卫星版本"></nav>
+
+      <section class="ver-matrix" aria-labelledby="ver-matrix-title">
+        <div class="ver-matrix-head">
+          <div class="ver-eyebrow">CLASSIFICATION MATRIX <span>·</span> 版本分类核对</div>
+          <h2 id="ver-matrix-title">按硬件代际分类，不按编号区段</h2>
+          <p>此前轨道视图的「版本」筛选按 NORAD 编号四分位分组，只是数据代理，并非官方代际；卡片中把 Direct to Cell 当作独立一代、把优化批次称作全尺寸 V2 也不准确。下表按公开的硬件代际重新归类。</p>
+        </div>
+        <div class="ver-table-wrap">
+          <table class="ver-table">
+            <thead><tr><th>卫星版本</th><th>首发</th><th>判定依据</th><th>部署方式</th><th>当前状态</th></tr></thead>
+            <tbody>
+              <tr><td><b>v0.9</b><span>原型验证星</span></td><td>2019.05</td><td>Tintin A/B 与首批 60 颗，验证堆叠部署与电推进；无星间链路</td><td>猎鹰 9 号</td><td>已全部离轨</td></tr>
+              <tr><td><b>v1.0</b><span>第一代量产</span></td><td>2019.11</td><td>Ku/Ka 双频、无激光链路，Group 1 批次</td><td>猎鹰 9 号</td><td>历史 · 陆续退役</td></tr>
+              <tr><td><b>v1.5</b><span>激光链路版</span></td><td>2021</td><td>首装光星间链路；Group 2 / 3 / 4 及早期 Group 5</td><td>猎鹰 9 号</td><td>在轨 · 逐步退役</td></tr>
+              <tr><td><b>V2 Mini</b><span>Gen2 过渡主力</span></td><td>2023.02</td><td>约 800 kg、氩推进、大相控阵；D2C 为其载荷变体</td><td>猎鹰 9 号</td><td>大规模部署中</td></tr>
+              <tr><td><b>V2 Mini Optimized</b><span>容量优化批次</span></td><td>2025</td><td>在 V2 Mini 平台提升单批发射容量，仍属同一家族</td><td>猎鹰 9 号</td><td>当前主力批次</td></tr>
+              <tr><td><b>V2 Full</b><span>全尺寸第二代</span></td><td>未规模部署</td><td>约 1.25 t、7 m 级平台，原定星舰发射，仅少量验证</td><td>星舰</td><td>未进入规模部署</td></tr>
+              <tr><td><b>V3</b><span>星舰代</span></td><td>2026.09</td><td>Flight 14 首次入轨部署 26 颗，Flight 15 再部署 26 颗</td><td>星舰</td><td>早期部署 / 升轨中</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ver-matrix-note">口径说明：SpaceX 不逐星公布版本字段；上表按发射批次、公开技术资料与 McDowell 编目的设计分组归纳。轨道视图的「版本」筛选仍是 NORAD 编号区段近似分组，不能等同于本表代际。</p>
+      </section>
+
+      <section class="ver-detail" id="ver-detail" aria-live="polite">
+        <div class="ver-visual" id="ver-visual">
+          <div class="ver-ring two"></div>
+          <div class="ver-ring"></div>
+          <div class="ver-big-sat" id="ver-big-sat"></div>
+          <div class="ver-vcode" id="ver-vcode"></div>
+        </div>
+        <div class="ver-dbody" id="ver-dbody"></div>
+      </section>
+
+      <footer class="ver-foot">
+        <div class="ver-legend">
+          <span><i class="ver-dot live"></i>大规模部署 / 主力</span>
+          <span><i class="ver-dot test"></i>验证与部署中</span>
+          <span><i class="ver-dot old"></i>历史版本 / 陆续退役</span>
+        </div>
+        <div>信息为概括性介绍 · 用于展示用途</div>
+      </footer>
+    </div>
+  </div>
+</section>
+</div><!-- /#content-shell -->
+
+<aside class="chain-panel" id="chain-panel" aria-hidden="true">
+  <div class="chain-head">
+    <div><div class="eyebrow">DATA PIPELINE</div><h3>数据链路与同步状态</h3></div>
+    <button id="chain-close" aria-label="关闭链路面板">×</button>
+  </div>
+  <p class="chain-intro">在线首选 CelesTrak SupGP 接口（sup-gp.php?FILE=starlink&FORMAT=JSON，每 2 小时更新，CORS 开放），静态 TLE 镜像（jsDelivr / GitHub Raw，均支持跨域）作为兜底；基线为随站点发布的同源全量快照，任何网络条件下均可用。</p>
+  <div class="chain-stats">
+    <div><label>有效 TLE 根数</label><b id="chain-count">—</b></div>
+    <div><label>渲染 / 可点击</label><b id="chain-render">—</b></div>
+    <div><label>最新历元</label><b id="chain-epoch">—</b></div>
+  </div>
+  <div class="chain-nodes" id="chain-body"></div>
+  <div class="chain-foot">
+    <span id="chain-summary">—</span>
+    <button id="chain-sync">立即同步镜像 <i>↻</i></button>
+  </div>
+</aside>
+
+<div id="toast" class="toast" hidden>
+  <span class="toast-icon">!</span><span id="toast-text"></span>
+  <button id="toast-close" aria-label="关闭提示">×</button>
+</div>
+
+<div class="modal-backdrop" id="flight-modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="飞行详情">
+    <button class="modal-close" id="modal-close" aria-label="关闭详情">×</button>
+    <div class="modal-scroll" id="modal-content"></div>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/audio.js"></script>
+<script src="assets/earth-texture.js"></script>
+<script src="assets/starlink-data.js"></script>
+<script src="assets/launch-data.js"></script>
+<script src="js/orbital.js"></script>
+<script src="js/data.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/splash.js"></script>
+<script src="js/versions.js"></script>
+<script src="js/architecture.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/cadence.js"></script>
+<script src="js/facilities.js"></script>
+<script src="js/insights.js"></script>
+<script src="js/liquid.js"></script>
+<script src="js/motion.js"></script>
+<script type="module" src="js/glasswork.js"></script>
+<script src="js/kubai-effects.js"></script>
+<script src="js/app.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>
