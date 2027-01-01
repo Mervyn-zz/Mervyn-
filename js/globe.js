@@ -8,6 +8,9 @@
   var O = global.Orbital;
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function prefersReduced() {
+    return !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
 
   function makeSpriteTexture() {
     var c = document.createElement('canvas'); c.width = c.height = 64;
@@ -180,7 +183,7 @@
     this.selected = null;
     this.selectedIndex = -1;
     this.hoverIndex = -1;
-    this.opts = { showOrbit: true, showTrack: false, exag: 2.6, autorot: true };
+    this.opts = { showOrbit: true, showTrack: false, exag: 2.6, autorot: !prefersReduced() };
     this.yaw = -0.5; this.pitch = 0.28;
     this.targetYaw = -0.5; this.targetPitch = 0.28;
     this.dist = 3.3; this.targetDist = 3.3;
@@ -636,9 +639,9 @@
       attr.needsUpdate = true;
       this.batchIndex = (this.batchIndex + 1) % this.batches;
     }
-    this.satMat.uniforms.uTime.value = now / 1000;
-    this.orbit.flow.material.uniforms.uTime.value = now / 1000;
-    this.track.flow.material.uniforms.uTime.value = now / 1000;
+    this.satMat.uniforms.uTime.value = prefersReduced() ? 0 : now / 1000;
+    this.orbit.flow.material.uniforms.uTime.value = prefersReduced() ? 0 : now / 1000;
+    this.track.flow.material.uniforms.uTime.value = prefersReduced() ? 0 : now / 1000;
 
     this.pathTimer -= dt;
     if (this.pathTimer <= 0) {
@@ -674,9 +677,10 @@
       this.marker.visible = true;
       this.markerRing.lookAt(this.camera.position);
       this.markerRing2.lookAt(this.camera.position);
-      var pulse = 1 + Math.sin(now * 0.004) * 0.16;
+      var pulseClock = prefersReduced() ? 0 : now;
+      var pulse = 1 + Math.sin(pulseClock * 0.004) * 0.16;
       this.markerRing.scale.setScalar(pulse);
-      this.markerRing2.scale.setScalar(1.1 + Math.sin(now * 0.0026 + 1.2) * 0.22);
+      this.markerRing2.scale.setScalar(1.1 + Math.sin(pulseClock * 0.0026 + 1.2) * 0.22);
       this.markerGlow.scale.set(0.2 * pulse, 0.2 * pulse, 1);
 
       var ra = this.radialGeo.attributes.position.array;

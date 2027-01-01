@@ -64,9 +64,9 @@ html body .op-splash.is-leaving.is-fast { animation-duration: .42s; }
 }
 .op-hud-a { left: 32px; }
 .op-hud-b { right: 32px; text-align: right; }
-.op-hud-label { font: 9px/1 var(--mono); letter-spacing: .2em; color: #d4d4da; white-space: nowrap; }
+.op-hud-label { font: .75rem/1 var(--mono); letter-spacing: .2em; color: #d4d4da; white-space: nowrap; }
 .op-hud-label i { font-style: normal; color: #67e8f9; margin: 0 5px; }
-.op-hud-sub { font: 8px/1 var(--mono); letter-spacing: .18em; color: #6a6a75; white-space: nowrap; }
+.op-hud-sub { font: .75rem/1 var(--mono); letter-spacing: .18em; color: #6a6a75; white-space: nowrap; }
 @keyframes opFade { to { opacity: 1; } }
 @keyframes opFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
@@ -110,7 +110,7 @@ html body .op-splash.is-leaving.is-fast { animation-duration: .42s; }
 .op-readout {
   position: absolute; left: 2%; right: 2%; bottom: 0;
   display: flex; justify-content: space-between;
-  font: 8px/1 var(--mono); letter-spacing: .16em; color: #71808e;
+  font: .75rem/1 var(--mono); letter-spacing: .16em; color: #71808e;
   opacity: 0; animation: opFade .6s ease 1.8s forwards;
 }
 
@@ -120,7 +120,7 @@ html body .op-splash.is-leaving.is-fast { animation-duration: .42s; }
   will-change: transform;
 }
 .op-kicker {
-  margin: 0 0 16px; font: 10px/1 var(--mono); letter-spacing: .32em; color: #9a9aa4;
+  margin: 0 0 16px; font: .75rem/1 var(--mono); letter-spacing: .32em; color: #9a9aa4;
   opacity: 0; animation: opFadeUp .6s ease 1.35s forwards;
 }
 .op-kicker i { font-style: normal; color: #55555f; margin: 0 4px; }
@@ -155,7 +155,7 @@ html body .op-splash.is-leaving.is-fast { animation-duration: .42s; }
 }
 .op-sub i { font-style: normal; color: #67e8f9; margin: 0 8px; }
 .op-meta {
-  margin: 14px 0 0; font: 9px/1.6 var(--mono); letter-spacing: .18em; color: #8a8a94;
+  margin: 14px 0 0; font: .75rem/1.6 var(--mono); letter-spacing: .18em; color: #8a8a94;
   opacity: 0; animation: opFadeUp .7s ease 2.7s forwards;
 }
 .op-meta b { color: #f7f7f8; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -175,18 +175,24 @@ html body button#sp-enter.liquid-btn.op-enter {
   box-shadow: none !important;
 }
 .op-enter i { font-style: normal; transition: transform .28s var(--ease-enter, ease); }
-.op-enter:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,.5); }
-.op-enter:hover i { transform: translateX(4px); }
+@media (hover: hover) {
+  .op-enter:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+}
+@media (hover: hover) {
+  .op-enter:hover i { transform: translateX(4px); }
+}
 .op-enter:focus, .op-skip:focus { outline: none; }
 .op-enter:focus-visible, .op-skip:focus-visible {
   outline: 1px solid rgba(103,232,249,.6); outline-offset: 4px; border-radius: 3px;
 }
 .op-skip {
   background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.2);
-  color: #8c8c96; font-size: 11px; padding: 8px 2px;
+  color: #8c8c96; font-size: .75rem; padding: 8px 2px;
   transition: color .25s, border-color .25s;
 }
-.op-skip:hover { color: #fff; border-color: rgba(255,255,255,.6); }
+@media (hover: hover) {
+  .op-skip:hover { color: #fff; border-color: rgba(255,255,255,.6); }
+}
 /* 液态按钮全局规则会给 .liquid-btn 加底色，此处还原为纯文字链接 */
 html body button#sp-skip.op-skip.liquid-btn {
   background: transparent !important;
@@ -196,9 +202,11 @@ html body button#sp-skip.op-skip.liquid-btn {
   color: #8c8c96 !important;
   box-shadow: none !important;
 }
-html body button#sp-skip.op-skip.liquid-btn:hover {
+@media (hover: hover) {
+  html body button#sp-skip.op-skip.liquid-btn:hover {
   color: #fff !important;
   border-bottom-color: rgba(255,255,255,.6) !important;
+}
 }
 
 /* ---------- 节奏指示 ---------- */
@@ -207,7 +215,7 @@ html body button#sp-skip.op-skip.liquid-btn:hover {
   display: flex; align-items: center; gap: 14px;
   opacity: 0; animation: opFade .5s ease .3s forwards;
 }
-.op-beat-label { font: 9px/1 var(--mono); letter-spacing: .18em; color: #8a8a94; }
+.op-beat-label { font: .75rem/1 var(--mono); letter-spacing: .18em; color: #8a8a94; }
 .op-beat-bars { display: flex; gap: 5px; }
 .op-beat-bars i {
   width: 18px; height: 2px; border-radius: 2px;
@@ -232,10 +240,7 @@ html body button#sp-skip.op-skip.liquid-btn:hover {
   from { opacity: .45; transform: translate3d(0, 8px, 0); }
   to { opacity: 1; transform: none; }
 }
-body.splash-reveal .appbar,
-body.splash-reveal .rail,
-body.splash-reveal .statusbar,
-body.splash-reveal .mobile-nav {
+body.splash-reveal .appbar, body.splash-reveal .rail, body.splash-reveal .statusbar, body.splash-reveal .mobile-nav {
   animation: opReveal .9s var(--ease-enter, ease) both;
 }
 
@@ -244,17 +249,17 @@ body.splash-reveal .mobile-nav {
   .op-hud { top: 18px; }
   .op-hud-a { left: 18px; }
   .op-hud-b { right: 18px; }
-  .op-hud-label { font-size: 8px; letter-spacing: .12em; }
+  .op-hud-label { font-size: .75rem; letter-spacing: .12em; }
   .op-hud-sub { display: none; }
   .op-visual { width: min(420px, 96vw); margin-bottom: 0; }
-  .op-kicker { font-size: 8px; letter-spacing: .2em; margin-bottom: 12px; }
+  .op-kicker { font-size: .75rem; letter-spacing: .2em; margin-bottom: 12px; }
   .op-letter { font-size: clamp(46px, 14.5vw, 78px); }
   .op-rule { margin: 16px 0 14px; }
   .op-sub { font-size: 15px; }
-  .op-meta { font-size: 8px; letter-spacing: .08em; line-height: 1.8; }
+  .op-meta { font-size: .75rem; letter-spacing: .08em; line-height: 1.8; }
   .op-actions { margin-top: 20px; gap: 14px; }
   .op-enter { padding: 12px 22px; }
-  .op-skip { font-size: 10px; }
+  .op-skip { font-size: .75rem; }
   .op-beats { left: 18px; bottom: 34px; gap: 10px; }
   .op-beat-bars i { width: 13px; }
   .op-progress { left: 18px; right: 18px; bottom: 18px; }
@@ -268,11 +273,8 @@ body.splash-reveal .mobile-nav {
 
 /* ---------- 降低动效偏好 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  html body .op-splash,
-  html body .op-splash.is-leaving { animation: none !important; }
-  .op-grid, .op-hud, .op-planet, .op-planet-halo, .op-orbit-ring,
-  .op-orbit-b, .op-ping, .op-satellite, .op-readout, .op-kicker,
-  .op-rule, .op-rule i, .op-sub, .op-meta, .op-actions, .op-beats {
+  html body .op-splash, html body .op-splash.is-leaving { animation: none !important; }
+  .op-grid, .op-hud, .op-planet, .op-planet-halo, .op-orbit-ring, .op-orbit-b, .op-ping, .op-satellite, .op-readout, .op-kicker, .op-rule, .op-rule i, .op-sub, .op-meta, .op-actions, .op-beats {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -281,8 +283,5 @@ body.splash-reveal .mobile-nav {
   .op-letter { animation: none !important; opacity: 1 !important; transform: none !important; }
   .op-scan { display: none; }
   .op-progress i { animation-duration: 1.8s !important; }
-  body.splash-reveal .appbar,
-  body.splash-reveal .rail,
-  body.splash-reveal .statusbar,
-  body.splash-reveal .mobile-nav { animation: none !important; }
+  body.splash-reveal .appbar, body.splash-reveal .rail, body.splash-reveal .statusbar, body.splash-reveal .mobile-nav { animation: none !important; }
 }

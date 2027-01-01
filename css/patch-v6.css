@@ -19,9 +19,9 @@ html body #view-intro { background: #07080c !important; }
   padding: 18px 20px; border: 1px solid rgba(255,255,255,.10); border-radius: 14px;
   background: #0d0e13;
 }
-.intro-chapters span { font: 9px var(--mono); letter-spacing: .2em; color: #67e8f9; }
+.intro-chapters span { font: .75rem var(--mono); letter-spacing: .2em; color: #67e8f9; }
 .intro-chapters b { display: block; margin-top: 10px; font-size: 15px; font-weight: 500; color: #f7f7f8; }
-.intro-chapters p { margin: 8px 0 0; font-size: 11px; line-height: 1.8; color: #9a9aa4; }
+.intro-chapters p { margin: 8px 0 0; font-size: .75rem; line-height: 1.8; color: #9a9aa4; }
 .intro-foot { margin-top: 26px; }
 @media (max-width: 760px) {
   .intro-inner { padding: 22px 18px 56px; }

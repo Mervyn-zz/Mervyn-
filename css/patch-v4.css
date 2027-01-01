@@ -49,10 +49,12 @@ html body .reel-list .eyebrow { display: block; margin-bottom: 10px; }
 html body .reel-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 html body .reel-chip {
   border: 1px solid var(--line-soft); border-radius: 999px; padding: 7px 12px;
-  background: rgba(255,255,255,.04); color: var(--muted); font-size: 10px;
+  background: rgba(255,255,255,.04); color: var(--muted); font-size: .75rem;
   transition: color .2s, border-color .2s, background .2s;
 }
-html body .reel-chip:hover { color: #fff; border-color: var(--line-strong); }
+@media (hover: hover) {
+  html body .reel-chip:hover { color: #fff; border-color: var(--line-strong); }
+}
 html body .reel-chip.active { color: #fff; background: rgba(255,255,255,.14); border-color: var(--line-strong); }
 
 /* ---------- 3. 仿真时刻控制条：更紧凑 ---------- */
@@ -64,23 +66,21 @@ html body #orbit-dock .timebar {
 }
 html body #orbit-dock .time-info { min-width: 124px; }
 html body #orbit-dock .speed-group { gap: 1px; }
-html body #orbit-dock .speed-group button { padding: 3px 6px; font-size: 8px; }
-html body #orbit-dock #now-btn { padding: 5px 9px; font-size: 9px; }
+html body #orbit-dock .speed-group button { padding: 3px 6px; font-size: .75rem; }
+html body #orbit-dock #now-btn { padding: 5px 9px; font-size: .75rem; }
 @media (max-width: 760px) {
   html body #orbit-dock .timebar { max-width: none; padding: 5px 8px; gap: 6px; }
   html body #orbit-dock .time-info { min-width: 106px; }
 }
 
 /* ---------- 4. 轨道筛选条：去除矩形阴影 ---------- */
-html body #view-orbit .filter-strip,
-html body #view-orbit .f-scroll {
+html body #view-orbit .filter-strip, html body #view-orbit .f-scroll {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-html body #view-orbit .filter-strip .f-group,
-html body #view-orbit .filter-strip .chip {
+html body #view-orbit .filter-strip .f-group, html body #view-orbit .filter-strip .chip {
   box-shadow: none !important;
 }

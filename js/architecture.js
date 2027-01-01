@@ -66,7 +66,7 @@
     });
     parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="72" fill="url(#archEarth)" stroke="rgba(255,255,255,.22)"/>');
     parts.push('<path d="M344 178h112M400 106v144M348 146q52 28 104 0M348 210q52-28 104 0" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1"/>');
-    parts.push('<text x="400" y="182" text-anchor="middle" fill="rgba(255,255,255,.58)" font-size="10" letter-spacing="3">EARTH</text>');
+    parts.push('<text x="400" y="182" text-anchor="middle" fill="rgba(255,255,255,.58)" font-size="12" letter-spacing="3">EARTH</text>');
     parts.push('</svg>');
     parts.push('<p class="arch-map-hint">环带亮度与线宽反映卫星数量 · 点击环带筛选轨道视图</p>');
     return parts.join('');

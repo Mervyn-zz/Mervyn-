@@ -201,12 +201,13 @@
 </nav>
 
 <!-- ============ 统一内容区：所有视图共用同一区域 ============ -->
-<div id="content-shell" class="content-shell">
+<main id="content-shell" class="content-shell">
 
 <!-- ============ 视图一：实时轨道 ============ -->
-<main id="view-orbit" class="view active" role="tabpanel">
+<div id="view-orbit" class="view active" role="tabpanel">
 
   <section class="constellation-head">
+    <h1 class="sr-only">星链在轨追踪 · 实时轨道</h1>
     <div class="head-top">
       <div class="eyebrow">STARLINK <span class="dot-sep">·</span> 在轨</div>
       <div class="live-pill" id="live-pill"><i></i><span id="live-text">数据同步中</span></div>
@@ -266,13 +267,14 @@
   </div>
 
   <!-- 左侧抽屉：全量卫星列表 -->
-  <aside class="drawer drawer-left" id="sat-panel" aria-hidden="true">
+  <aside class="drawer drawer-left" id="sat-panel" role="dialog" aria-modal="true" aria-label="星座数据" aria-hidden="true" tabindex="-1">
     <div class="drawer-head">
       <div><div class="eyebrow">CONSTELLATION OBJECTS</div><h3>星座数据 <span class="count-badge" id="sat-total">—</span></h3></div>
       <button class="close-btn" id="panel-close-left" aria-label="关闭列表">×</button>
     </div>
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <label class="sr-only" for="sat-search">搜索卫星名称或 NORAD 编号</label>
       <input id="sat-search" type="search" placeholder="搜索名称 / NORAD 编号" autocomplete="off">
     </div>
     <div class="list-meta">
@@ -284,7 +286,7 @@
   </aside>
 
   <!-- 右侧抽屉：轨道详情 -->
-  <aside class="drawer drawer-right" id="detail-panel" aria-hidden="true">
+  <aside class="drawer drawer-right" id="detail-panel" role="dialog" aria-modal="true" aria-label="轨道详情" aria-hidden="true" tabindex="-1">
     <div class="drawer-head">
       <div><div class="eyebrow">SELECTED OBJECT</div><h3>轨道详情</h3></div>
       <button class="close-btn" id="panel-close-right" aria-label="关闭详情">×</button>
@@ -372,7 +374,7 @@
     <b id="hover-name">—</b><small id="hover-meta">—</small><em>点击查看轨道详情</em>
   </div>
   <div class="ripple-layer" id="ripple-layer" aria-hidden="true"></div>
-</main>
+</div>
 
 <!-- ============ 视图：介绍影像 ============ -->
 <section id="view-intro" class="view" role="tabpanel">
@@ -454,6 +456,7 @@
     <div class="pass-inner">
 
       <div class="pass-head">
+        <h1 class="sr-only">过境预报 · 未来 24 小时可见过境</h1>
         <div class="head-top">
           <div class="eyebrow">P A S S &nbsp; F O R E C A S T</div>
           <div class="live-pill" id="live-pill-pass"><i></i><span>LIVE</span></div>
@@ -547,7 +550,8 @@
 
       <div class="launch-controls">
         <label class="launch-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <span class="sr-only">搜索任务名称、载荷或编号</span>
           <input id="launch-search" type="search" placeholder="搜索任务名称 / 载荷 / 编号" autocomplete="off">
         </label>
         <div class="launch-filter-row">
@@ -1097,7 +1101,7 @@
     </div>
   </div>
 </section>
-</div><!-- /#content-shell -->
+</main><!-- /#content-shell -->
 
 <aside class="chain-panel" id="chain-panel" aria-hidden="true">
   <div class="chain-head">
@@ -1117,13 +1121,13 @@
   </div>
 </aside>
 
-<div id="toast" class="toast" hidden>
-  <span class="toast-icon">!</span><span id="toast-text"></span>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden>
+  <span class="toast-icon" aria-hidden="true">!</span><span id="toast-text"></span>
   <button id="toast-close" aria-label="关闭提示">×</button>
 </div>
 
 <div class="modal-backdrop" id="flight-modal" aria-hidden="true">
-  <div class="modal" role="dialog" aria-modal="true" aria-label="飞行详情">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="飞行详情" tabindex="-1">
     <button class="modal-close" id="modal-close" aria-label="关闭详情">×</button>
     <div class="modal-scroll" id="modal-content"></div>
   </div>

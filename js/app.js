@@ -32,15 +32,32 @@
     b.setAttribute('title', m ? '声音：关（点击开启）' : '声音：开（点击静音）');
   }
 
+  var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function prefersReducedMotion() { return !!(reduceQuery && reduceQuery.matches); }
+
+  function syncPlayButton() {
+    var b = $('#play-btn');
+    if (!b) return;
+    var paused = !state.playing;
+    var pauseIcon = $('#icon-pause'), playIcon = $('#icon-play');
+    if (pauseIcon) pauseIcon.hidden = paused;
+    if (playIcon) playIcon.hidden = !paused;
+    b.classList.toggle('paused', paused);
+    b.setAttribute('aria-label', paused ? '继续模拟' : '暂停模拟');
+    b.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    b.setAttribute('title', paused ? '继续模拟' : '暂停模拟');
+  }
+
   var state = {
     view: 'orbit', sats: [], byId: {}, filtered: [], meta: null, selected: null,
     filterMode: 'shell', filterKey: 'all', query: '', flightFilter: 'all',
     mobilePanel: 'globe', drawer: null,
-    playing: true, speed: 1, simTime: Date.now(),
-    showOrbit: true, showTrack: false, exag: 2.6, autorot: true,
+    playing: !prefersReducedMotion(), speed: 1, simTime: Date.now(),
+    showOrbit: true, showTrack: false, exag: 2.6, autorot: !prefersReducedMotion(),
     chainOpen: false, passIndex: 0
   };
   var ROW_H = 48;
+  var viewFocusReady = false;
   var globe = null, hudTimer = 0, listTimer = 0, toastTimer = null;
   // 权威编目口径（KeepTrack / GCAT，采集 2026-12-20，数据截至 2026-12-14）——主页在轨大数字以此为准
   var AUTHORITY = {
@@ -75,11 +92,14 @@
   }
   function toast(msg, kind) {
     var t = $('#toast');
-    $('#toast-text').textContent = msg;
+    var isError = kind === 'error';
+    t.setAttribute('role', isError ? 'alert' : 'status');
+    t.setAttribute('aria-live', isError ? 'assertive' : 'polite');
     t.className = 'toast show ' + (kind || 'warn');
     t.hidden = false;
+    $('#toast-text').textContent = msg;
     clearTimeout(toastTimer);
-    if (kind !== 'error') toastTimer = setTimeout(closeToast, 7500);
+    if (!isError) toastTimer = setTimeout(closeToast, 7500);
   }
   function closeToast() {
     var t = $('#toast');
@@ -244,13 +264,18 @@
       var m = isRefresh ? await D.sync() : await D.load(setLoading, { onUpdate: onSyncUpdate });
       applyData(m);
       if (m.warning) toast(m.warning, 'warn');
-      if (m.error) toast(m.error, 'error');
       if (!isRefresh) hideLoading();
-      else toast(m.error ? '同步失败：' + m.sourceLabel : '同步完成：' + fmtNum(m.total) + ' 条根数 · ' + sourceTag(m),
-        m.error ? 'error' : 'ok');
+      if (m.error) {
+        $('#status-retry').hidden = false;
+        toast(m.error, 'error');
+      } else if (isRefresh) {
+        toast('同步完成：' + fmtNum(m.total) + ' 条根数 · ' + sourceTag(m), 'ok');
+      }
       if (!isRefresh) setTimeout(function () { computePasses(); }, 700);
     } catch (e) {
-      toast('数据加载过程出现异常：' + (e && e.message ? e.message : '未知错误'), 'error');
+      $('#status-retry').hidden = false;
+      if (window.console && console.warn) console.warn('[starlink] data load failed', e);
+      toast('轨道数据加载失败。请检查网络后点击「重试」或右上角刷新按钮重新加载。', 'error');
       if (!isRefresh) hideLoading();
     } finally { $('#refresh-btn').classList.remove('spinning'); }
   }
@@ -437,12 +462,57 @@
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 760);
   }
 
+  var drawerReturnFocus = null, flightReturnFocus = null;
+
+  function focusablesIn(container) {
+    if (!container) return [];
+    return Array.prototype.slice.call(container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (el) {
+      if (el.hidden) return false;
+      var r = el.getBoundingClientRect();
+      var s = window.getComputedStyle(el);
+      return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden';
+    });
+  }
+  function trapTabKey(container, e) {
+    if (!container || e.key !== 'Tab') return;
+    var items = focusablesIn(container);
+    if (!items.length) { e.preventDefault(); container.focus(); return; }
+    var first = items[0], last = items[items.length - 1], active = document.activeElement;
+    if (e.shiftKey) {
+      if (active === first || !container.contains(active)) { e.preventDefault(); last.focus(); }
+    } else if (active === last || !container.contains(active)) {
+      e.preventDefault(); first.focus();
+    }
+  }
+  function restoreFocus(el) {
+    if (!el || !document.contains(el) || typeof el.focus !== 'function' || el.offsetParent === null) return false;
+    try { el.focus({ preventScroll: true }); } catch (e) { return false; }
+    return document.activeElement === el;
+  }
+  function openDrawerWrap(which) { return which === 'left' ? $('#sat-panel') : $('#detail-panel'); }
+  function closeDrawer() {
+    if (!state.drawer) return;
+    if (window.innerWidth <= 760) setMobilePanel('globe');
+    else setDrawer(null);
+  }
+
   function setDrawer(which) {
+    var prev = state.drawer;
     state.drawer = which;
     $('#sat-panel').classList.toggle('open', which === 'left');
     $('#detail-panel').classList.toggle('open', which === 'right');
     $('#sat-panel').setAttribute('aria-hidden', which === 'left' ? 'false' : 'true');
     $('#detail-panel').setAttribute('aria-hidden', which === 'right' ? 'false' : 'true');
+    if (which && !prev) {
+      drawerReturnFocus = document.activeElement;
+      restoreFocus(openDrawerWrap(which));
+    } else if (!which && prev) {
+      var back = drawerReturnFocus;
+      drawerReturnFocus = null;
+      if (!restoreFocus(back)) {
+        restoreFocus(window.innerWidth <= 760 ? $('#quick-orbit') : $('#constellation-btn'));
+      }
+    }
   }
 
   function setMobilePanel(which) {
@@ -726,6 +796,12 @@
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    $$('#tabs .tab').forEach(function (b) {
+      b.tabIndex = b.dataset.cat === cat ? 0 : -1;
+    });
+    $$('#subnav .subtab').forEach(function (b) {
+      b.tabIndex = (!b.hidden && b.dataset.view === v) ? 0 : -1;
+    });
     var sn = $('#subnav');
     sn.classList.toggle('has-items', CATEGORY[cat].length > 1);
     document.body.classList.toggle('subnav-visible', CATEGORY[cat].length > 1);
@@ -815,7 +891,35 @@
     if (v === 'insights' && window.InsightsView) window.InsightsView.init(state.sats);
     if (v === 'pass' && PASS.dirty) computePasses();
     updateScrollProgress();
-    if (prevView !== v) sfx('nav');
+    var docTitles = {
+      orbit: 'STARLINK · 在轨 / 过境 / 星舰进展',
+      intro: '介绍影像 · STARLINK',
+      pass: '过境预报 · STARLINK',
+      progress: '星舰计划进展 · STARLINK',
+      launches: '猎鹰发射记录 · STARLINK',
+      versions: '卫星版本 · STARLINK',
+      about: '关于我 · STARLINK',
+      architecture: '星座架构 · STARLINK',
+      lab: '任务实验室 · STARLINK',
+      reel: '官方影像馆 · STARLINK',
+      cadence: '发射节奏 · STARLINK',
+      facilities: '设施与任务 · STARLINK',
+      insights: '深度洞察 · STARLINK'
+    };
+    document.title = docTitles[v] || docTitles.orbit;
+    if (prevView !== v) {
+      sfx('nav');
+      var activeNow = document.activeElement;
+      var fromTablist = !!(activeNow && activeNow.closest && activeNow.closest('#tabs, #subnav'));
+      if (viewFocusReady && !fromTablist) {
+        var activeView = $('#view-' + v);
+        var heading = activeView ? activeView.querySelector('h1') : null;
+        if (heading) {
+          if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+          try { heading.focus({ preventScroll: true }); } catch (e) { }
+        }
+      }
+    }
   }
 
   /* ============================ 过境预报 ============================ */
@@ -1451,11 +1555,16 @@
   function openFlight(n) {
     var f = D.flights.filter(function (x) { return x.n === n; })[0];
     if (!f) return;
+    flightReturnFocus = document.activeElement;
     $('#modal-content').innerHTML = renderFlight(f);
     $('#flight-modal').classList.add('open');
     $('#flight-modal').setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
     $('#modal-content').scrollTop = 0;
+    var modal = $('#flight-modal .modal');
+    if (modal) {
+      try { modal.focus({ preventScroll: true }); } catch (e) { }
+    }
     setTimeout(function () {
       var p = $('#flight-path');
       if (!p || !p.getTotalLength) return;
@@ -1469,11 +1578,17 @@
     }, 120);
   }
   function closeFlight() {
+    var wasOpen = $('#flight-modal').classList.contains('open');
     var frame = $('#modal-content iframe');
     if (frame) frame.src = 'about:blank';
     $('#flight-modal').classList.remove('open');
     $('#flight-modal').setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
+    if (wasOpen) {
+      var back = flightReturnFocus;
+      flightReturnFocus = null;
+      restoreFocus(back);
+    }
   }
   /* 国内可访问的固定影像源（哔哩哔哩），按任务类型优先排序 */
   var DOMESTIC_VIDEOS = [
@@ -1593,6 +1708,20 @@
 
   function bind() {
     syncAudioToggle();
+    syncPlayButton();
+    if (reduceQuery) {
+      var onReduceChange = function () {
+        var reduced = prefersReducedMotion();
+        state.playing = !reduced;
+        state.autorot = !reduced;
+        var box = $('#t-autorot');
+        if (box) box.checked = state.autorot;
+        if (globe) globe.setOptions({ autorot: state.autorot });
+        syncPlayButton();
+      };
+      if (reduceQuery.addEventListener) reduceQuery.addEventListener('change', onReduceChange);
+      else if (reduceQuery.addListener) reduceQuery.addListener(onReduceChange);
+    }
     document.addEventListener('audio:change', syncAudioToggle);
     $('#audio-toggle').addEventListener('click', function () { window.Sfx && window.Sfx.toggle(); });
 
@@ -1685,12 +1814,12 @@
         : '轨道位置由两体开普勒模型 + J2 长期摄动推算；高度增强模式将轨道高度放大 2.6 倍以便观察，不影响数值读数。';
     });
     $('#t-autorot').addEventListener('change', function (e) { state.autorot = e.target.checked; globe.setOptions({ autorot: state.autorot }); });
+    var autorotBox = $('#t-autorot');
+    if (autorotBox) autorotBox.checked = state.autorot;
 
     $('#play-btn').addEventListener('click', function () {
       state.playing = !state.playing;
-      $('#icon-pause').hidden = !state.playing;
-      $('#icon-play').hidden = state.playing;
-      $('#play-btn').classList.toggle('paused', !state.playing);
+      syncPlayButton();
     });
     $('#speed-group').addEventListener('click', function (e) {
       var b = e.target.closest('button');
@@ -1749,7 +1878,17 @@
       sfx('select');
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { closeFlight(); closeToast(); toggleChain(false); }
+      var flightOpen = $('#flight-modal').classList.contains('open');
+      if (e.key === 'Escape') {
+        if (flightOpen) { closeFlight(); return; }
+        if (state.drawer) { closeDrawer(); return; }
+        closeFlight(); closeToast(); toggleChain(false);
+        return;
+      }
+      if (e.key === 'Tab') {
+        if (flightOpen) trapTabKey($('#flight-modal .modal'), e);
+        else if (state.drawer) trapTabKey(openDrawerWrap(state.drawer), e);
+      }
     });
     bindLaunch();
     bindNewFeatures();
@@ -1910,6 +2049,7 @@
       onHover: onHover
     });
     window.__orbitalGlobe = globe;
+    globe.setOptions({ autorot: state.autorot });
     updateObsText();
     bind();
     renderProgress();
@@ -1941,6 +2081,7 @@
     var params = new URLSearchParams(location.search);
     var v = params.get('view');
     if (v === 'intro' || v === 'progress' || v === 'pass' || v === 'launches' || v === 'versions' || v === 'about' || v === 'architecture' || v === 'lab' || v === 'reel' || v === 'cadence' || v === 'facilities' || v === 'insights') setView(v);
+    viewFocusReady = true;
     if (params.get('panel')) setMobilePanel(params.get('panel'));
     if (params.get('chain') === '1') toggleChain(true);
     var satId = params.get('sat');

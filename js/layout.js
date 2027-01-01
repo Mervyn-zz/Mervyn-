@@ -29,16 +29,66 @@
     return el ? el.id.replace(/^view-/, '') : 'orbit';
   }
 
+  function submenuItems() {
+    var sw = $('#mobile-switch');
+    return sw ? Array.prototype.slice.call(sw.querySelectorAll('[role="menuitemradio"]')) : [];
+  }
+
   // 二级菜单：由底部底栏「轨道」按钮弹出，收起时同步无障碍状态
   function setSubmenu(open) {
     var sw = $('#mobile-switch');
     if (!sw) return;
+    var wasOpen = submenuOpen;
     submenuOpen = !!open;
     sw.classList.toggle('open', submenuOpen);
     sw.setAttribute('aria-hidden', submenuOpen ? 'false' : 'true');
     document.body.classList.toggle('submenu-open', submenuOpen);
     var qo = $('#quick-orbit');
     if (qo) qo.setAttribute('aria-expanded', submenuOpen ? 'true' : 'false');
+    if (submenuOpen) {
+      var items = submenuItems();
+      var current = items.filter(function (b) { return b.getAttribute('aria-checked') === 'true'; })[0] || items[0];
+      items.forEach(function (b) { b.tabIndex = b === current ? 0 : -1; });
+      if (current) {
+        var active0 = document.activeElement;
+        (function focusWhenVisible(tries) {
+          if (!submenuOpen || !current) return;
+          var vis = window.getComputedStyle(sw).visibility;
+          if (vis === 'visible' || tries > 40) {
+            if (document.activeElement === active0 || document.activeElement === document.body) {
+              try { current.focus({ preventScroll: true }); } catch (e) { }
+            }
+            return;
+          }
+          setTimeout(function () { focusWhenVisible(tries + 1); }, 16);
+        })(0);
+      }
+    } else if (wasOpen) {
+      submenuItems().forEach(function (b) { b.tabIndex = 0; });
+      if (sw.contains(document.activeElement) && qo) {
+        try { qo.focus({ preventScroll: true }); } catch (e) { }
+      }
+    }
+  }
+
+  function setupTablist(list) {
+    if (!list) return;
+    list.addEventListener('keydown', function (e) {
+      var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]')).filter(function (t) { return !t.hidden && t.offsetParent !== null; });
+      if (!tabs.length) return;
+      var i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var next = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next >= 0) {
+        e.preventDefault();
+        tabs[next].focus();
+        tabs[next].click();
+      }
+    });
   }
 
   function paint() {
@@ -110,9 +160,33 @@
 
     // 二级菜单：点选任意一项后自动收起；点击菜单外部或遮罩同样收起
     var sw = $('#mobile-switch');
-    if (sw) sw.addEventListener('click', function (e) {
-      if (e.target.closest('button')) setSubmenu(false);
-    });
+    if (sw) {
+      sw.addEventListener('click', function (e) {
+        if (e.target.closest('button')) setSubmenu(false);
+      });
+      sw.addEventListener('keydown', function (e) {
+        var items = submenuItems();
+        if (!items.length) return;
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          setSubmenu(false);
+          return;
+        }
+        var i = items.indexOf(document.activeElement);
+        if (i < 0) return;
+        var next = -1;
+        if (e.key === 'ArrowDown') next = (i + 1) % items.length;
+        else if (e.key === 'ArrowUp') next = (i - 1 + items.length) % items.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = items.length - 1;
+        if (next >= 0) {
+          e.preventDefault();
+          items.forEach(function (b, k) { b.tabIndex = k === next ? 0 : -1; });
+          items[next].focus();
+        }
+      });
+    }
+    Array.prototype.slice.call(document.querySelectorAll('[role="tablist"]')).forEach(setupTablist);
     var subScrim = $('#msub-scrim');
     if (subScrim) subScrim.addEventListener('click', function () { setSubmenu(false); });
     document.addEventListener('click', function (e) {

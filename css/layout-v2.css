@@ -36,10 +36,10 @@
   border: 1px solid var(--accent); border-radius: 50%; transform: rotate(-22deg);
   opacity: .85;
 }
-.brand b { font: 600 11px/1 var(--sans); letter-spacing: .22em; color: var(--ink); white-space: nowrap; }
+.brand b { font: 600 .75rem/1 var(--sans); letter-spacing: .22em; color: var(--ink); white-space: nowrap; }
 .crumb {
   display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1;
-  font-size: 11px; color: var(--muted); letter-spacing: .02em;
+  font-size: .75rem; color: var(--muted); letter-spacing: .02em;
 }
 .crumb span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .crumb i { font-style: normal; color: var(--dim); flex: none; }
@@ -68,19 +68,19 @@
 }
 .rail-top { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 16px; }
 .rail-brand {
-  font: 10px var(--mono); letter-spacing: .2em; color: var(--ink-2);
+  font: .75rem var(--mono); letter-spacing: .2em; color: var(--ink-2);
 }
 .rail-brand i { font-style: normal; font-family: var(--sans); letter-spacing: .06em; color: var(--dim); margin-left: 6px; }
 .rail-close { display: none; }
 .rail-label {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 10px 8px; font-size: 9px; letter-spacing: .12em; color: var(--dim);
+  padding: 0 10px 8px; font-size: .75rem; letter-spacing: .12em; color: var(--dim);
 }
-.rail-label i { font: 8px var(--mono); font-style: normal; letter-spacing: .18em; color: #4c4c54; }
+.rail-label i { font: .75rem var(--mono); font-style: normal; letter-spacing: .18em; color: var(--muted); }
 .rail-label-pages { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
 .rail-foot {
-  margin-top: auto; padding: 18px 10px 0; font: 8px var(--mono);
-  letter-spacing: .1em; color: #4c4c54; line-height: 1.8;
+  margin-top: auto; padding: 18px 10px 0; font: .75rem var(--mono);
+  letter-spacing: .1em; color: var(--muted); line-height: 1.8;
 }
 .rail-foot span { color: var(--accent); }
 
@@ -103,7 +103,9 @@
   content: ''; width: 5px; height: 5px; border-radius: 50%; flex: none;
   background: currentColor; opacity: .45; transition: opacity .25s, box-shadow .25s;
 }
-#nav-rail .tab:hover { color: var(--ink) !important; }
+@media (hover: hover) {
+  #nav-rail .tab:hover { color: var(--ink) !important; }
+}
 #nav-rail .tab.active {
   color: #fff !important; font-weight: 600;
   background: rgba(255, 255, 255, .115) !important;
@@ -114,7 +116,7 @@
 #nav-rail .tab-clock {
   display: block; flex: none; order: 9; margin-top: 10px;
   padding: 12px 12px 2px; border-top: 1px solid var(--line-soft);
-  font: 10px var(--mono); letter-spacing: .14em; color: var(--dim);
+  font: .75rem var(--mono); letter-spacing: .14em; color: var(--dim);
 }
 
 #nav-rail #subnav {
@@ -127,11 +129,13 @@
 #nav-rail .subtab {
   flex: none; width: 100%; min-height: 38px; display: flex; align-items: center;
   padding: 0 12px 0 22px; border-radius: 9px; text-align: left;
-  font-size: 11px !important; letter-spacing: .01em;
+  font-size: .75rem !important; letter-spacing: .01em;
   color: var(--muted) !important;
 }
 #nav-rail .subtab::after { display: none !important; }
-#nav-rail .subtab:hover { color: var(--ink) !important; }
+@media (hover: hover) {
+  #nav-rail .subtab:hover { color: var(--ink) !important; }
+}
 #nav-rail .subtab.active {
   color: #fff !important; font-weight: 600;
   background: rgba(103, 232, 249, .13) !important;
@@ -151,24 +155,12 @@
 #content-shell .view:not(#view-orbit) { pointer-events: auto; }
 #content-shell #view-orbit { pointer-events: none; }
 /* 玻璃背景视图保持原有层级，但不再各自覆盖整屏 */
-#content-shell #view-pass,
-#content-shell #view-progress,
-#content-shell #view-launches,
-#content-shell #view-about,
-#content-shell #view-versions {
+#content-shell #view-pass, #content-shell #view-progress, #content-shell #view-launches, #content-shell #view-about, #content-shell #view-versions {
   border-top-left-radius: 14px;
 }
 
 /* 各视图统一顶部留白：覆盖旧的多级 padding 补丁 */
-#content-shell #view-pass .pass-inner,
-#content-shell #view-progress .progress-inner,
-#content-shell #view-launches .launch-inner,
-#content-shell #view-about .about-inner,
-#content-shell #view-architecture .arch-inner,
-#content-shell #view-lab .lab-inner,
-#content-shell #view-cadence .lab-inner,
-#content-shell #view-facilities .lab-inner,
-#content-shell #view-insights .lab-inner {
+#content-shell #view-pass .pass-inner, #content-shell #view-progress .progress-inner, #content-shell #view-launches .launch-inner, #content-shell #view-about .about-inner, #content-shell #view-architecture .arch-inner, #content-shell #view-lab .lab-inner, #content-shell #view-cadence .lab-inner, #content-shell #view-facilities .lab-inner, #content-shell #view-insights .lab-inner {
   padding-top: 28px !important;
   padding-bottom: 56px !important;
 }
@@ -179,22 +171,10 @@
 }
 
 /* 统一页头语言：左侧一道竖向渐变标尺 */
-#content-shell .pass-head,
-#content-shell .progress-head,
-#content-shell .launch-head,
-#content-shell .lab-head,
-#content-shell .about-hero,
-#content-shell .ver-masthead,
-#content-shell .arch-head {
+#content-shell .pass-head, #content-shell .progress-head, #content-shell .launch-head, #content-shell .lab-head, #content-shell .about-hero, #content-shell .ver-masthead, #content-shell .arch-head {
   position: relative; padding-left: 20px; margin-bottom: 26px;
 }
-#content-shell .pass-head::before,
-#content-shell .progress-head::before,
-#content-shell .launch-head::before,
-#content-shell .lab-head::before,
-#content-shell .about-hero::before,
-#content-shell .ver-masthead::before,
-#content-shell .arch-head::before {
+#content-shell .pass-head::before, #content-shell .progress-head::before, #content-shell .launch-head::before, #content-shell .lab-head::before, #content-shell .about-hero::before, #content-shell .ver-masthead::before, #content-shell .arch-head::before {
   content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px;
   border-radius: 2px;
   background: linear-gradient(180deg, var(--accent), rgba(103, 232, 249, .05));
@@ -217,9 +197,7 @@
 #view-orbit .orbit-dock .dock-main {
   display: flex; align-items: stretch; gap: 16px;
 }
-#view-orbit .orbit-dock .timebar,
-#view-orbit .orbit-dock .legend,
-#view-orbit .orbit-dock .orbit-foot {
+#view-orbit .orbit-dock .timebar, #view-orbit .orbit-dock .legend, #view-orbit .orbit-dock .orbit-foot {
   position: static !important; top: auto; bottom: auto; left: auto; right: auto;
 }
 #view-orbit .orbit-dock .timebar {
@@ -235,7 +213,7 @@
   background: rgba(8, 9, 16, .48); line-height: 1.8;
 }
 #view-orbit .orbit-dock .orbit-foot { align-items: center; }
-#view-orbit .orbit-dock .orbit-hint { font-size: 9px; }
+#view-orbit .orbit-dock .orbit-hint { font-size: .75rem; }
 
 /* 抽屉相对内容区定位，避开新的导航层 */
 #view-orbit .drawer-left { left: 20px; }
@@ -251,7 +229,7 @@
   .appbar { padding: 0 14px; gap: 10px; }
   .brand { padding-right: 10px; }
   .brand b { display: none; }
-  .crumb { font-size: 10px; gap: 6px; }
+  .crumb { font-size: .75rem; gap: 6px; }
   .appbar-right { gap: 7px; }
   .nav-toggle {
     display: inline-flex; align-items: center; justify-content: center; flex-direction: column;
@@ -265,11 +243,7 @@
   .statusbar #source-text, .statusbar #updated-text, .statusbar .sep { display: none; }
 
   #content-shell { left: 0; bottom: var(--mnav-h); }
-  #content-shell #view-pass,
-  #content-shell #view-progress,
-  #content-shell #view-launches,
-  #content-shell #view-about,
-  #content-shell #view-versions { border-top-left-radius: 0; }
+  #content-shell #view-pass, #content-shell #view-progress, #content-shell #view-launches, #content-shell #view-about, #content-shell #view-versions { border-top-left-radius: 0; }
 
   .rail {
     top: 0; bottom: 0; width: min(310px, 84vw); z-index: 70;
@@ -301,7 +275,7 @@
   .mnav-btn {
     flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center;
     justify-content: center; gap: 3px; border-radius: 12px;
-    color: var(--muted); font-size: 10px; letter-spacing: .04em;
+    color: var(--muted); font-size: .75rem; letter-spacing: .04em;
     transition: color var(--dur-sm), background var(--dur-sm);
   }
   .mnav-btn svg { width: 19px; height: 19px; }
@@ -319,7 +293,7 @@
     display: none;
   }
   #view-orbit .orbit-dock .orbit-foot { gap: 8px; }
-  #view-orbit .orbit-dock .orbit-hint { font-size: 8px; }
+  #view-orbit .orbit-dock .orbit-hint { font-size: .75rem; }
 
   #view-orbit .drawer { top: calc(var(--bar-h) + 8px); bottom: 8px; left: 0; right: 0; }
   #view-orbit .drawer-left { left: 0; }
@@ -328,15 +302,7 @@
   .chain-panel { bottom: calc(var(--mnav-h) + 8px); right: 8px; left: 8px; width: auto; }
 
   /* 各视图顶部与底部留白统一（覆盖旧媒体查询） */
-  #content-shell #view-pass .pass-inner,
-  #content-shell #view-progress .progress-inner,
-  #content-shell #view-launches .launch-inner,
-  #content-shell #view-about .about-inner,
-  #content-shell #view-architecture .arch-inner,
-  #content-shell #view-lab .lab-inner,
-  #content-shell #view-cadence .lab-inner,
-  #content-shell #view-facilities .lab-inner,
-  #content-shell #view-insights .lab-inner {
+  #content-shell #view-pass .pass-inner, #content-shell #view-progress .progress-inner, #content-shell #view-launches .launch-inner, #content-shell #view-about .about-inner, #content-shell #view-architecture .arch-inner, #content-shell #view-lab .lab-inner, #content-shell #view-cadence .lab-inner, #content-shell #view-facilities .lab-inner, #content-shell #view-insights .lab-inner {
     padding-top: 20px !important;
     padding-bottom: 40px !important;
   }
@@ -344,13 +310,7 @@
     width: calc(100% - 32px) !important;
     padding-top: 22px !important; padding-bottom: 40px !important;
   }
-  #content-shell .pass-head,
-  #content-shell .progress-head,
-  #content-shell .launch-head,
-  #content-shell .lab-head,
-  #content-shell .about-hero,
-  #content-shell .ver-masthead,
-  #content-shell .arch-head { padding-left: 14px; margin-bottom: 20px; }
+  #content-shell .pass-head, #content-shell .progress-head, #content-shell .launch-head, #content-shell .lab-head, #content-shell .about-hero, #content-shell .ver-masthead, #content-shell .arch-head { padding-left: 14px; margin-bottom: 20px; }
 }
 
 @media (max-width: 560px) {

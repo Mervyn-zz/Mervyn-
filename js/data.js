@@ -303,7 +303,7 @@
             snapshotCount: base ? base.count : 0,
             warning: base ? '在线数据源均未响应，已保留同源全量快照（' + String(base.capturedAt || '').slice(0, 10) + '），轨道数据未改变。'
               : '镜像同步失败且无同源快照可用。',
-            error: base ? null : '轨道数据同步失败：镜像与同源快照均不可用。'
+            error: base ? null : '轨道数据同步失败：镜像与同源快照均不可用，请检查网络后重试。'
           });
       } else {
         m.chain = full;

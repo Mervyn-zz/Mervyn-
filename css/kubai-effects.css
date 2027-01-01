@@ -30,8 +30,7 @@
 }
 /* 翻到背面时，属于正面的光层让位给背面的独立材质 */
 #view-versions .ver-card.kb-holo.showing-back > .kb-holo-layer:not(.kb-holo-edge) { opacity: 0 !important; }
-#view-versions .ver-card.kb-holo::before,
-#view-versions .ver-card.kb-holo::after { opacity: 0 !important; }
+#view-versions .ver-card.kb-holo::before, #view-versions .ver-card.kb-holo::after { opacity: 0 !important; }
 
 .kb-holo-face {
   position: absolute; inset: 0;
@@ -55,13 +54,13 @@
   color: var(--ver-ink, #f5f6f8);
 }
 .kb-holo-back .kb-holo-back-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.kb-holo-back .kb-holo-back-code { font: 600 10px/1 var(--mono); letter-spacing: .16em; color: var(--accent); }
-.kb-holo-back .kb-holo-back-mark { font: 8px/1 var(--mono); letter-spacing: .2em; color: rgba(255,255,255,.42); }
+.kb-holo-back .kb-holo-back-code { font: 600 .75rem/1 var(--mono); letter-spacing: .16em; color: var(--accent); }
+.kb-holo-back .kb-holo-back-mark { font: .75rem/1 var(--mono); letter-spacing: .2em; color: rgba(255,255,255,.42); }
 .kb-holo-back .kb-holo-back-name { font-size: 17px; font-weight: 620; letter-spacing: -.01em; margin-bottom: 4px; }
-.kb-holo-back .kb-holo-back-role { font-size: 11px; line-height: 1.6; color: rgba(255,255,255,.62); min-height: 34px; }
+.kb-holo-back .kb-holo-back-role { font-size: .75rem; line-height: 1.6; color: rgba(255,255,255,.62); min-height: 34px; }
 .kb-holo-back .kb-holo-back-scenes { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; padding-top: 12px; }
 .kb-holo-back .kb-holo-back-scenes i {
-  font: 9px/1 var(--mono); font-style: normal; letter-spacing: .05em;
+  font: .75rem/1 var(--mono); font-style: normal; letter-spacing: .05em;
   padding: 5px 8px; border-radius: 999px;
   border: 1px solid rgba(var(--accent-rgb), .34);
   background: rgba(var(--accent-rgb), .09);
@@ -158,9 +157,13 @@
   opacity: 0; transform: translateZ(12px) scale(.9);
   transition: opacity .25s ease, transform .25s ease, background .25s ease;
 }
-.ver-card.kb-holo:hover .kb-holo-flip,
 .ver-card.kb-holo:focus-within .kb-holo-flip { opacity: 1; transform: translateZ(12px) scale(1); }
-.kb-holo-flip:hover { background: rgba(var(--accent-rgb), .4); color: #fff; }
+@media (hover: hover) {
+  .ver-card.kb-holo:hover .kb-holo-flip { opacity: 1; transform: translateZ(12px) scale(1); }
+}
+@media (hover: hover) {
+  .kb-holo-flip:hover { background: rgba(var(--accent-rgb), .4); color: #fff; }
+}
 .kb-holo-flip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* 卡片上翻面按钮的原生点击不应触发版本选择 */
 
@@ -176,21 +179,24 @@
   padding: 12px 16px; border-bottom: 1px solid var(--line-soft);
 }
 .kb-ring-title { display: flex; flex-direction: column; gap: 3px; }
-.kb-ring-title span { font: 9px/1 var(--mono); letter-spacing: .18em; color: var(--dim); }
+.kb-ring-title span { font: .75rem/1 var(--mono); letter-spacing: .18em; color: var(--dim); }
 .kb-ring-title b { font-size: 12px; font-weight: 500; color: var(--ink); }
 .kb-ring-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.03); }
 .kb-ring-seg button {
   border: 0; background: none; cursor: pointer; color: var(--dim);
-  font: 10px/1 var(--mono); letter-spacing: .08em; padding: 7px 14px; border-radius: 999px;
+  font: .75rem/1 var(--mono); letter-spacing: .08em; padding: 7px 14px; border-radius: 999px;
   transition: color .25s, background .25s;
 }
 .kb-ring-seg button.active { color: #fff; background: rgba(var(--accent-rgb, 77,157,255), .28); }
 .kb-ring-tune {
   border: 1px solid var(--line-soft); background: rgba(255,255,255,.03); color: var(--dim);
-  font: 9px/1 var(--mono); letter-spacing: .12em; padding: 8px 12px; border-radius: 999px; cursor: pointer;
+  font: .75rem/1 var(--mono); letter-spacing: .12em; padding: 8px 12px; border-radius: 999px; cursor: pointer;
   transition: color .25s, border-color .25s;
 }
-.kb-ring-tune:hover, .kb-ring-tune[aria-expanded="true"] { color: var(--ink); border-color: var(--line-strong); }
+.kb-ring-tune[aria-expanded="true"] { color: var(--ink); border-color: var(--line-strong); }
+@media (hover: hover) {
+  .kb-ring-tune:hover { color: var(--ink); border-color: var(--line-strong); }
+}
 
 .kb-ring-stage {
   position: relative; height: 360px; overflow: hidden;
@@ -256,7 +262,7 @@
 }
 .kb-ring-back b {
   position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 2;
-  font-size: 10px; font-weight: 500; line-height: 1.35; color: #fff;
+  font-size: .75rem; font-weight: 500; line-height: 1.35; color: #fff;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .kb-ring-card:focus-visible { outline: 2px solid var(--accent, #4d9dff); outline-offset: 4px; border-radius: 20px; }
@@ -269,7 +275,7 @@
   padding: 14px 16px 18px; border-top: 1px solid var(--line-soft);
 }
 .kb-ring-panel.open { display: grid; }
-.kb-ring-panel label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px; font: 9px/1.4 var(--mono); letter-spacing: .08em; color: var(--dim); }
+.kb-ring-panel label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px; font: .75rem/1.4 var(--mono); letter-spacing: .08em; color: var(--dim); }
 .kb-ring-panel label b { color: var(--ink); font-weight: 500; }
 .kb-ring-panel input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent, #4d9dff); height: 16px; }
 .kb-ring-reset { grid-column: 1 / -1; justify-self: start; }
@@ -277,9 +283,9 @@
 /* ---------- 3. SCROLL CARDS ---------- */
 .kb-stack-wrap { position: relative; margin: 4px 0 30px; }
 .kb-stack-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
-.kb-stack-head span { font: 9px/1 var(--mono); letter-spacing: .18em; color: var(--dim); }
+.kb-stack-head span { font: .75rem/1 var(--mono); letter-spacing: .18em; color: var(--dim); }
 .kb-stack-head b { font-size: 12px; font-weight: 500; color: var(--ink); }
-.kb-stack-head em { margin-left: auto; font: 9px/1 var(--mono); font-style: normal; color: var(--dim); }
+.kb-stack-head em { margin-left: auto; font: .75rem/1 var(--mono); font-style: normal; color: var(--dim); }
 .kb-stack { position: relative; height: var(--kb-stack-h, 2400px); }
 .kb-stack-card {
   position: sticky; top: 56px;
@@ -301,13 +307,13 @@
 .kb-stack-card:nth-child(5) { z-index: 5; }
 .kb-stack-media { position: relative; overflow: hidden; background: #08090c; }
 .kb-stack-media img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.35) brightness(.86); }
-.kb-stack-no { position: absolute; left: 14px; top: 12px; font: 600 10px/1 var(--mono); letter-spacing: .12em; color: #fff; text-shadow: 0 1px 6px #000; }
+.kb-stack-no { position: absolute; left: 14px; top: 12px; font: 600 .75rem/1 var(--mono); letter-spacing: .12em; color: #fff; text-shadow: 0 1px 6px #000; }
 .kb-stack-body { display: flex; flex-direction: column; padding: 24px 26px; min-width: 0; }
-.kb-stack-body .kb-kicker { font: 9px/1 var(--mono); letter-spacing: .18em; color: var(--cyan); }
+.kb-stack-body .kb-kicker { font: .75rem/1 var(--mono); letter-spacing: .18em; color: var(--cyan); }
 .kb-stack-body h3 { font-size: clamp(18px, 2.4vw, 26px); font-weight: 580; line-height: 1.25; letter-spacing: -.015em; margin: 12px 0 10px; color: var(--ink); }
 .kb-stack-body p { font-size: 12px; line-height: 1.65; color: var(--muted); margin: 0; }
 .kb-stack-body .kb-meta { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-.kb-stack-body .kb-meta span { font: 9px/1 var(--mono); letter-spacing: .06em; padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line-soft); color: var(--dim); }
+.kb-stack-body .kb-meta span { font: .75rem/1 var(--mono); letter-spacing: .06em; padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line-soft); color: var(--dim); }
 .kb-stack-dots { position: sticky; top: calc(var(--kb-card-h, 300px) + 64px); display: flex; gap: 5px; justify-content: center; margin-top: 10px; z-index: 7; }
 .kb-stack-dots i { width: 18px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.16); transition: background .2s; }
 .kb-stack-dots i.on { background: rgba(var(--accent-rgb, 77,157,255), .9); }

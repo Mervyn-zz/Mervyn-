@@ -23,7 +23,9 @@
     border-radius: 11px;
     transition: background var(--dur-sm) var(--ease-swift), color var(--dur-sm), transform var(--dur-sm);
   }
+  @media (hover: hover) {
   #nav-rail .tab:hover { background: rgba(255, 255, 255, .05); transform: translateX(2px); }
+}
   #nav-rail .tab.active {
     background: linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .07)) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 22px rgba(0, 0, 0, .3) !important;
@@ -33,7 +35,9 @@
     border-radius: 9px;
     transition: color var(--dur-sm), background var(--dur-sm);
   }
+  @media (hover: hover) {
   #nav-rail .subtab:hover { color: var(--ink); background: rgba(255, 255, 255, .04); }
+}
   #nav-rail .subtab.active { color: #fff; font-weight: 600; }
   #nav-rail .rail-foot {
     border-top: 1px solid var(--line-soft);
@@ -54,7 +58,7 @@
     box-shadow: 0 22px 54px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .09);
   }
   #view-orbit .head-top .eyebrow {
-    font-size: 10px;
+    font-size: .75rem;
     letter-spacing: .26em;
     color: var(--muted);
   }
@@ -64,7 +68,7 @@
     padding: 3px 10px;
     border-radius: 999px;
     color: var(--green);
-    font-size: 9px;
+    font-size: .75rem;
     letter-spacing: .08em;
   }
   #view-orbit .big-number b {
@@ -84,19 +88,21 @@
     padding: 7px 13px;
     background: rgba(255, 255, 255, .045);
     border-color: var(--line);
-    font-size: 10px;
+    font-size: .75rem;
     transition: border-color .25s, background .25s, color .25s, transform .3s var(--ease);
   }
+  @media (hover: hover) {
   #view-orbit .head-links .text-link:hover {
     border-color: var(--line-strong);
     background: rgba(255, 255, 255, .09);
   }
+}
   #view-orbit .head-sub {
     margin-top: 10px;
     padding-top: 10px;
     border-top: 1px solid var(--line-soft);
     color: var(--dim);
-    font-size: 9.5px;
+    font-size: .75rem;
   }
   #view-orbit .mini-tag {
     border-radius: 999px;
@@ -124,9 +130,11 @@
     padding: 6px 13px;
     background: transparent;
     color: var(--muted);
-    font-size: 10px;
+    font-size: .75rem;
   }
+  @media (hover: hover) {
   #view-orbit .f-group button:hover { color: #fff; }
+}
   #view-orbit .f-group button.active {
     background: #fff;
     color: #000;
@@ -139,7 +147,9 @@
     background: rgba(255, 255, 255, .03);
     border-color: var(--line-soft);
   }
+  @media (hover: hover) {
   #view-orbit .chip:hover { border-color: var(--line-strong); color: #fff; }
+}
   #view-orbit .chip.active {
     background: #fff; color: #000; border-color: #fff;
     box-shadow: 0 3px 10px rgba(0, 0, 0, .28);
@@ -162,7 +172,9 @@
     border-color: var(--line-strong);
     background: rgba(255, 255, 255, .05);
   }
+  @media (hover: hover) {
   #view-orbit .orbit-dock .timebar .play-btn:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+}
   #view-orbit .orbit-dock .time-info small { letter-spacing: .14em; }
   #view-orbit .orbit-dock .speed-group {
     padding: 2px;
@@ -174,11 +186,13 @@
     border: 0;
     border-radius: 999px;
     padding: 4px 10px;
-    font-size: 9px;
+    font-size: .75rem;
     color: var(--muted);
     background: transparent;
   }
+  @media (hover: hover) {
   #view-orbit .orbit-dock .speed-group button:hover { color: #fff; }
+}
   #view-orbit .orbit-dock .speed-group button.active {
     background: #fff; color: #000; font-weight: 600;
   }
@@ -188,7 +202,9 @@
     border-color: var(--line-strong);
     background: rgba(255, 255, 255, .04);
   }
+  @media (hover: hover) {
   #view-orbit .orbit-dock .outline-btn:hover { background: rgba(255, 255, 255, .1); }
+}
 
   #view-orbit .orbit-dock .legend {
     align-self: center;
@@ -199,7 +215,7 @@
     -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
     box-shadow: 0 12px 30px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .08);
     line-height: 2;
-    font-size: 9px;
+    font-size: .75rem;
   }
   #view-orbit .orbit-dock .legend-title { letter-spacing: .2em; }
   #view-orbit .orbit-dock .legend-item i {
@@ -208,7 +224,7 @@
   }
 
   #view-orbit .orbit-dock .orbit-foot { left: 0; right: 0; align-items: center; }
-  #view-orbit .orbit-dock .orbit-hint { font-size: 9.5px; line-height: 1.8; }
+  #view-orbit .orbit-dock .orbit-hint { font-size: .75rem; line-height: 1.8; }
   #view-orbit .orbit-dock .pass-entry {
     border-radius: 999px;
     padding: 9px 15px;
@@ -216,10 +232,12 @@
     background: rgba(255, 255, 255, .05);
     transition: background .25s, border-color .25s, transform .3s var(--ease);
   }
+  @media (hover: hover) {
   #view-orbit .orbit-dock .pass-entry:hover {
     background: rgba(255, 255, 255, .11);
     border-color: #fff;
   }
+}
 
   /* ---------- 5. 抽屉面板：更精致的玻璃质感 ---------- */
   #view-orbit .drawer {
@@ -239,14 +257,16 @@
   }
   #view-orbit .drawer .search-box:focus-within {
     border-color: var(--cyan);
-    box-shadow: 0 0 0 3px rgba(103, 232, 249, .12);
+    box-shadow: 0 0 0 2px var(--cyan);
   }
   #view-orbit .sat-row {
     border-radius: 10px;
     margin: 1px 8px;
     transition: background var(--dur-sm);
   }
+  @media (hover: hover) {
   #view-orbit .sat-row:hover { background: rgba(255, 255, 255, .05); }
+}
   #view-orbit .sat-row.active { background: rgba(255, 255, 255, .1); }
   #view-orbit .sat-row.active::before { left: 8px; border-radius: 2px; }
   #view-orbit .drawer .list-meta { padding: 0 20px 12px; }
@@ -267,9 +287,6 @@
 
   /* ---------- 7. 减弱动效 ---------- */
   @media (prefers-reduced-motion: reduce) {
-    #nav-rail .tab, #nav-rail .subtab,
-    #view-orbit .constellation-head,
-    #view-orbit .orbit-dock .timebar,
-    #view-orbit .orbit-dock .legend { transition: none !important; }
+    #nav-rail .tab, #nav-rail .subtab, #view-orbit .constellation-head, #view-orbit .orbit-dock .timebar, #view-orbit .orbit-dock .legend { transition: none !important; }
   }
 }

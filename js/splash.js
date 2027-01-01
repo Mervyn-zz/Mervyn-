@@ -30,6 +30,21 @@
   var timers = [], hideTimer = 0, countTimer = 0, clockTimer = 0;
   var rafCount = 0, rafParallax = 0, parallaxPending = false;
   var px = 0, py = 0, finePointer = false;
+  var returnFocus = null;
+
+  function setBackgroundInert(on) {
+    var kids = document.body.children;
+    for (var i = 0; i < kids.length; i++) {
+      var k = kids[i];
+      if (k === el || k.tagName === 'SCRIPT' || k.tagName === 'STYLE') continue;
+      if (on) k.setAttribute('inert', '');
+      else k.removeAttribute('inert');
+    }
+  }
+
+  function splashFocusables() {
+    return [enterBtn, skipBtn].filter(function (b) { return b && !b.hidden; });
+  }
 
   function sfx(name) { try { if (window.Sfx && window.Sfx[name]) window.Sfx[name](); } catch (e) { } }
   function reduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
@@ -115,11 +130,14 @@
     cancelAnimationFrame(rafCount);
     visible = true;
     finished = false;
+    returnFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
     el.hidden = false;
+    setBackgroundInert(true);
     el.classList.remove('is-leaving', 'is-fast');
     document.body.classList.remove('splash-reveal');
     setPhase(0);
     if (countEl) countEl.textContent = reduced() ? fmt(target) : '0';
+    try { (enterBtn || el).focus({ preventScroll: true }); } catch (e) { }
     restartAnimations();
 
     try {
@@ -174,6 +192,12 @@
       el.classList.remove('is-leaving', 'is-fast');
       document.body.classList.remove('splash-reveal');
       hideTimer = 0;
+      setBackgroundInert(false);
+      var back = returnFocus;
+      returnFocus = null;
+      if (back && document.contains(back) && !el.contains(back)) {
+        try { back.focus({ preventScroll: true }); } catch (e) { }
+      }
       try { sessionStorage.setItem(KEY, '1'); } catch (e) { }
     }, reduced() ? 0 : (natural ? 900 : 420));
   }
@@ -184,6 +208,17 @@
     document.addEventListener('keydown', function (e) {
       if (!visible) return;
       if (e.key === 'Escape') { e.preventDefault(); finish(false); return; }
+      if (e.key === 'Tab') {
+        var f = splashFocusables();
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1], active = document.activeElement;
+        if (e.shiftKey) {
+          if (active === first || !el.contains(active)) { e.preventDefault(); last.focus(); }
+        } else if (active === last || !el.contains(active)) {
+          e.preventDefault(); first.focus();
+        }
+        return;
+      }
       if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button')) {
         e.preventDefault();
         finish(false);
