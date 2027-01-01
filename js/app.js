@@ -234,7 +234,7 @@
     renderChain();
     if (window.ArchitectureView) window.ArchitectureView.render(sats);
     PASS.dirty = true;
-    if (window.Splash) window.Splash.setCount(m.total);
+    if (window.Splash) window.Splash.setCount(AUTHORITY.inOrbit);
   }
 
   function onSyncUpdate(m, chain) {

@@ -27,72 +27,43 @@
   <div class="lb-mesh"></div><div class="lb-grain"></div>
 </div>
 
-<!-- ============ 入场开头 v7：三段式轨道叙事 ============ -->
-<div id="splash" class="splash op-splash" hidden role="dialog" aria-label="开场动画" aria-modal="true" tabindex="-1" data-phase="0">
-  <div class="op-bg" aria-hidden="true">
-    <div class="op-grid"></div>
-    <div class="op-scan"></div>
-    <div class="op-vignette"></div>
-  </div>
+<!-- ============ 开场动画 v8：星座点亮 ============ -->
+<div id="splash" class="splash op-splash" hidden role="dialog" aria-label="开场动画：星链星座点亮" aria-modal="true" tabindex="-1" data-phase="0">
+  <div class="op-inner">
+    <canvas id="op-canvas" class="op-canvas" aria-hidden="true"></canvas>
+    <div class="op-vignette" aria-hidden="true"></div>
 
-  <div class="op-hud op-hud-a" aria-hidden="true">
-    <span class="op-hud-label">MERVYN <i>·</i> ORBITAL INTELLIGENCE</span>
-    <span class="op-hud-sub">LINK ESTABLISHING</span>
-  </div>
-  <div class="op-hud op-hud-b" aria-hidden="true">
-    <span class="op-hud-label">EST. 2026</span>
-    <span class="op-hud-sub" id="op-hud-clock">--:--:-- UTC</span>
-  </div>
-
-  <div class="op-stage">
-    <div class="op-visual" aria-hidden="true">
-      <svg class="op-orbits" viewBox="0 0 560 340" fill="none">
-        <defs>
-          <linearGradient id="opRingGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#67e8f9" stop-opacity="0"/>
-            <stop offset=".5" stop-color="#67e8f9" stop-opacity=".92"/>
-            <stop offset="1" stop-color="#67e8f9" stop-opacity="0"/>
-          </linearGradient>
-          <radialGradient id="opPlanetGrad" cx=".34" cy=".28" r=".82">
-            <stop offset="0" stop-color="#2d4265"/>
-            <stop offset="1" stop-color="#0a0f1c"/>
-          </radialGradient>
-        </defs>
-        <circle class="op-planet" cx="280" cy="170" r="46" fill="url(#opPlanetGrad)"/>
-        <circle class="op-planet-halo" cx="280" cy="170" r="58" stroke="rgba(103,232,249,.34)" stroke-width="1"/>
-        <ellipse class="op-orbit-ring op-orbit-a" cx="280" cy="170" rx="220" ry="78"
-                 transform="rotate(-16 280 170)" stroke="url(#opRingGrad)" stroke-width="1.2"/>
-        <ellipse class="op-orbit-ring op-orbit-b" cx="280" cy="170" rx="164" ry="62"
-                 transform="rotate(24 280 170)" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
-        <circle class="op-ping" cx="280" cy="170" r="46" stroke="#67e8f9" stroke-width="1"/>
-        <circle class="op-satellite" r="4" fill="#fff">
-          <animateMotion dur="7s" repeatCount="indefinite"
-            path="M500,170 A220,78 -16 0 1 120,170 A220,78 -16 0 1 500,170"/>
-        </circle>
-      </svg>
-      <div class="op-readout"><span>LEO / 550 KM</span><span>INCL 53.0°</span></div>
+    <div class="op-hud op-hud-a" aria-hidden="true">
+      <span class="op-hud-label">MERVYN <i>·</i> ORBITAL INTELLIGENCE</span>
+      <span class="op-hud-sub" id="op-hud-sub">LINK ESTABLISHING</span>
+    </div>
+    <div class="op-hud op-hud-b" aria-hidden="true">
+      <span class="op-hud-label">EST. 2026</span>
+      <span class="op-hud-sub" id="op-hud-clock">--:--:-- UTC</span>
     </div>
 
-    <div class="op-copy">
-      <p class="op-kicker">SPACEX <i>·</i> STARLINK CONSTELLATION</p>
-      <h1 class="op-title" aria-label="STARLINK">
-        <span class="op-letter" style="--i:0">S</span><span class="op-letter" style="--i:1">T</span><span class="op-letter" style="--i:2">A</span><span class="op-letter" style="--i:3">R</span><span class="op-letter" style="--i:4">L</span><span class="op-letter" style="--i:5">I</span><span class="op-letter" style="--i:6">N</span><span class="op-letter" style="--i:7">K</span>
-      </h1>
-      <div class="op-rule" aria-hidden="true"><i></i></div>
-      <p class="op-sub">在轨 <i>·</i> 过境 <i>·</i> 星舰进展</p>
-      <p class="op-meta"><b id="sp-count">0</b> OBJECTS <i>/</i> REAL-TIME TLE <i>/</i> PASS FORECAST</p>
-      <div class="op-actions">
-        <button class="op-enter" id="sp-enter" type="button">进入星座 <i>→</i></button>
-        <button class="op-skip" id="sp-skip" type="button">跳过开场</button>
+    <div class="op-scene">
+      <div class="op-copy">
+        <p class="op-kicker">STARLINK <i>·</i> CONSTELLATION TRACKER</p>
+        <h1 class="op-title" aria-label="STARLINK">
+          <span class="op-letter" style="--i:0">S</span><span class="op-letter" style="--i:1">T</span><span class="op-letter" style="--i:2">A</span><span class="op-letter" style="--i:3">R</span><span class="op-letter" style="--i:4">L</span><span class="op-letter" style="--i:5">I</span><span class="op-letter" style="--i:6">N</span><span class="op-letter" style="--i:7">K</span>
+        </h1>
+        <div class="op-rule" aria-hidden="true"><i></i></div>
+        <p class="op-sub">在轨 <i>·</i> 过境 <i>·</i> 星舰进展</p>
+        <p class="op-meta"><b id="sp-count">11,153</b> 颗在轨 <i>/</i> 实时 TLE <i>/</i> 过境预报</p>
+        <div class="op-actions">
+          <button class="op-enter" id="sp-enter" type="button">进入星座 <i>→</i></button>
+          <button class="op-skip" id="sp-skip" type="button">跳过开场</button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="op-beats" aria-hidden="true">
-    <span class="op-beat-label" id="op-beat-label">01 / 建立链路</span>
-    <span class="op-beat-bars"><i></i><i></i><i></i></span>
+    <div class="op-beats" aria-hidden="true">
+      <span class="op-beat-label" id="op-beat-label">01 / 链路点亮</span>
+      <span class="op-beat-bars"><i></i><i></i><i></i></span>
+    </div>
+    <div class="op-progress" aria-hidden="true"><i></i></div>
   </div>
-  <div class="op-progress" aria-hidden="true"><i></i></div>
 </div>
 
 <div id="globe-host" class="globe-host"></div>
